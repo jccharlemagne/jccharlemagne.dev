@@ -1,16 +1,17 @@
 ---
 title: À propos
 summary: >-
-  Head of Engineering / CTO hands-on sur des produits SaaS et PaaS B2B. Symfony, DDD, CQRS,
-  architecture hexagonale.
+  Lead engineer et architecte logiciel, CTO en 2026. Symfony, DDD, CQRS, architecture
+  hexagonale.
 ---
 
-CTO hands-on, je construis des produits SaaS B2B depuis plus de 15 ans, avec une conviction :
-une architecture solide est ce qui permet à une équipe d'aller vite longtemps.
+Développeur depuis 2006 et Lead Software Engineer depuis 2019, je conçois des architectures qui
+permettent à une équipe d'aller vite longtemps.
 
-J'ai été CTO du pôle tech du groupe IBAIA Investissement, où je pilotais trois plateformes
-PropTech (Syment, Door-In, Horace assure !) et encadrais une équipe de 4 développeurs, tout en
-continuant à concevoir et à coder.
+Chez SYMENT, j'ai conçu l'architecture de la plateforme Syment (Symfony, DDD, CQRS, architecture
+hexagonale) et installé une culture TDD dans l'équipe. En 2026, j'ai pris le rôle de CTO du pôle
+tech du groupe IBAIA Investissement : trois plateformes PropTech, une équipe de 4 développeurs,
+en restant hands-on.
 
 Mon terrain de jeu : l'écosystème Symfony/PHP, le Domain-Driven Design, CQRS, l'architecture
 hexagonale et le TDD. J'aime prendre des décisions techniques structurantes, les expliquer et

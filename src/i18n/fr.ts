@@ -1,7 +1,7 @@
 export const fr = {
   site: {
     name: 'Jean-Cliford CHARLEMAGNE',
-    tagline: 'CTO hands-on / Head of Engineering',
+    tagline: 'Lead engineer et architecte logiciel, CTO en 2026',
     // Affiché dans l'en-tête, façon chemin de terminal.
     brand: 'jccharlemagne',
   },

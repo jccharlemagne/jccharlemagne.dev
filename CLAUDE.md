@@ -1,12 +1,16 @@
 # jccharlemagne.dev — Portfolio de Jean-Cliford CHARLEMAGNE
 
-Portfolio technique et site personnel de Jean-Cliford CHARLEMAGNE, CTO hands-on / Head of Engineering
+Portfolio technique et site personnel de Jean-Cliford CHARLEMAGNE, lead engineer et architecte logiciel, CTO en 2026
 (Symfony, DDD, CQRS, architecture hexagonale). Le site doit rester simple à maintenir :
 ajouter une étude de cas ou une note = ajouter un fichier Markdown.
 
 ## Cible et positionnement
 
 - Postes visés : Head of Engineering / CTO hands-on sur un produit SaaS ou PaaS B2B ; ouvert aux postes Staff / Lead.
+- Présentation : **lead engineer et architecte logiciel, CTO en 2026**. Le parcours se raconte dans l'ordre
+  (développeur depuis 2006, Lead Software Engineer depuis 2019, CTO en 2026) : ne jamais formuler les choses
+  comme si Jean-Cliford était CTO depuis longtemps (le titre de CTO date de juillet 2026). Les postes visés
+  restent une ambition assumée, appuyée sur 7 ans et demi de Lead.
 - Lecteurs : recruteurs tech, CTO, fondateurs. Ils doivent comprendre comment Jean-Cliford raisonne, pas seulement ce qu'il a livré.
 - Le site est lui-même une démonstration technique : code propre, build rapide, pas de sur-ingénierie.
   Le dépôt est **public** : le code et l'historique de commits font partie de la démonstration.
