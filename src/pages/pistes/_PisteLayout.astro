@@ -1,0 +1,73 @@
+---
+import { pistes } from './_data';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Piste {current.toUpperCase()} — maquette</title>
+  </head>
+  <body>
+    <slot />
+    <nav class="switcher" aria-label="Pistes visuelles">
+      <span>Maquette · textes provisoires</span>
+      {pistes.map((p) => (
+        <a
+          href={`/pistes/${p.slug}/`}
+          aria-current={p.slug === current ? 'page' : undefined}
+        >
+          {p.name}
+        </a>
+      ))}
+    </nav>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding-bottom: 4rem;
+  }
+</style>
+
+<style>
+  .switcher {
+    position: fixed;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    background: #111;
+    color: #bbb;
+    font:
+      13px/1.4 system-ui,
+      sans-serif;
+    z-index: 10;
+  }
+  .switcher a {
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.6;
+  }
+  .switcher a[aria-current='page'] {
+    opacity: 1;
+    text-decoration: underline;
+  }
+</style>

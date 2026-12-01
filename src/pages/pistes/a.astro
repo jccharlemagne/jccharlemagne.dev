@@ -1,0 +1,216 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/source-sans-3';
+import PisteLayout from './_PisteLayout.astro';
+import { mock } from './_data';
+---
+
+<PisteLayout current="a">
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="#">
+        {mock.name}
+      </a>
+      <nav>
+        {mock.nav.map((n) => (
+          <a href={n.href}>{n.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">{mock.tagline}</p>
+      <h1>
+        {mock.headlineStart} <em>{mock.headlineEm}</em>
+        {mock.headlineEnd}
+      </h1>
+      <p class="lede">{mock.pitch}</p>
+      <p class="stack">{mock.stack.join(' · ')}</p>
+    </section>
+
+    <section class="cases">
+      <h2>Études de cas</h2>
+      <ol>
+        {mock.projects.map((p, i) => (
+          <li class:list={{ soon: !p.ready }}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>
+                <a href="#">{p.title}</a>
+              </h3>
+              {p.ready ? (
+                <>
+                  <p class="meta">
+                    {p.subtitle} — {p.role}, {p.period}
+                  </p>
+                  <p class="summary">{p.summary ?? mock.todo}</p>
+                </>
+              ) : (
+                <p class="meta">{mock.soon}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <footer>
+      <span>{mock.name}</span>
+      <span>Contact · LinkedIn · GitHub · CV</span>
+    </footer>
+  </div>
+</PisteLayout>
+
+<style>
+  .page {
+    --paper: #fbf8f3;
+    --ink: #1f1c18;
+    --muted: #6b645a;
+    --rule: #e6dfd3;
+    --accent: #a8401a;
+
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans 3 Variable', system-ui, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    padding: 0 1.25rem;
+  }
+  .top,
+  .hero,
+  .cases,
+  footer {
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
+  .brand {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .top nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .top nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .top nav a:hover {
+    color: var(--accent);
+  }
+  .hero {
+    padding: 4.5rem 0 3.5rem;
+  }
+  .kicker {
+    margin: 0 0 1rem;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  h1 em {
+    color: var(--accent);
+  }
+  .lede {
+    margin: 0 0 0.75rem;
+    max-width: 34rem;
+    font-size: 1.2rem;
+  }
+  .stack {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .cases h2 {
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .num {
+    padding-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    margin: 0 0 0.35rem;
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-weight: 500;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px
+      no-repeat;
+    transition: background-size 0.2s;
+  }
+  h3 a:hover {
+    background-size: 100% 1px;
+  }
+  .meta {
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .summary {
+    margin: 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .soon h3 {
+    color: var(--muted);
+  }
+  .soon h3 a {
+    color: inherit;
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 3rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

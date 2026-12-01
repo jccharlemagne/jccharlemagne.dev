@@ -1,0 +1,29 @@
+---
+import PisteLayout from './_PisteLayout.astro';
+import { pistes } from './_data';
+---
+
+<PisteLayout current="">
+  <main>
+    <h1>Pistes visuelles</h1>
+    <p>Trois directions pour la page d'accueil, avec le même contenu.</p>
+    <ul>
+      {pistes.map((p) => (
+        <li>
+          <a href={`/pistes/${p.slug}/`}>{p.name}</a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</PisteLayout>
+
+<style>
+  main {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    font:
+      18px/1.6 system-ui,
+      sans-serif;
+  }
+</style>
