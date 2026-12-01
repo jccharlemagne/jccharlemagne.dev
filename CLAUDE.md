@@ -14,7 +14,7 @@ ajouter une étude de cas ou une note = ajouter un fichier Markdown.
 ## Choix techniques
 
 - **Astro**, génération statique, aucun JavaScript côté client sauf besoin explicite.
-  Version stable vérifiée à l'initialisation (Astro 7 prévu), puis figée dans `package.json`.
+  Version figée dans `package.json` (Astro **7.4.13** à l'initialisation, décembre 2026).
 - Contenus en **content collections** déclarées dans `src/content.config.ts` (loader `glob`, schémas `astro/zod`).
 - **CSS natif** : variables CSS + styles scopés d'Astro. Pas de Tailwind ni de framework CSS.
 - Hébergement **Vercel** (plan Hobby, usage personnel), déploiement automatique sur push de `main`, previews par branche.
@@ -23,11 +23,26 @@ ajouter une étude de cas ou une note = ajouter un fichier Markdown.
 
 ## Outillage
 
-- **pnpm** ; version de Node figée dans `.nvmrc` et `engines` du `package.json`.
+- **Node 24** (LTS) : `.nvmrc` et `engines` du `package.json` (`24.x`, lu aussi par Vercel). Astro 7 exige Node ≥ 22.23.
+- **pnpm**, version figée dans le champ `packageManager` (activé via corepack).
+- **TypeScript 6** : `@astrojs/check` ne prend pas encore en charge TypeScript 7.
 - **Prettier** + `prettier-plugin-astro`.
 - **`astro check`** exécuté dans le build (`astro check && astro build`).
 - Pas d'ESLint en v1 (trop peu de TypeScript pour qu'il soit utile).
 - **commitlint** (Conventional Commits) via un hook **husky** `commit-msg`.
+
+## Commandes
+
+```bash
+nvm use               # Node 24 (.nvmrc)
+pnpm install
+pnpm dev              # serveur de dev
+pnpm build            # astro check + build statique dans dist/
+pnpm preview          # sert dist/
+pnpm format           # Prettier (pnpm format:check pour vérifier sans écrire)
+```
+
+Les avertissements `No files found` du loader `glob` sont normaux tant qu'une collection est vide.
 
 ## Workflow Git
 
@@ -57,6 +72,8 @@ src/
 │   └── diagrams/         # Schémas SVG, inclus en ligne
 ├── i18n/
 │   └── fr.ts             # Libellés d'interface
+├── styles/
+│   └── global.css        # Variables CSS (couleurs, typo, espacements) et styles de base
 ├── content.config.ts
 ├── layouts/              # BaseLayout, ProjectLayout (les notes utilisent BaseLayout)
 ├── components/           # ProjectCard, ProjectFacts, NoteHeader, Diagram…
@@ -94,6 +111,7 @@ public/
 ## Format d'une étude de cas
 
 Inspiré des ADR, pas d'une étude de cas produit :
+
 1. Chapeau + fiche (rôle, période, équipe, stack)
 2. Contexte
 3. Contraintes
@@ -116,7 +134,8 @@ Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochain
 
 - `site` renseigné dans `astro.config` ; `lang="fr"` et URL canonique sur chaque page.
 - Sitemap via `@astrojs/sitemap`.
-- Balises Open Graph sur chaque page ; une image statique unique (`og-default.png`) au départ.
+- Balises Open Graph sur chaque page (dans `BaseLayout`) ; une image statique unique (`og-default.png`) au départ.
+  La balise `og:image` sera ajoutée quand l'image existera.
 - Flux RSS des notes : à ajouter avec la première note publiée, pas avant.
 
 ## Contact et mesure d'audience
