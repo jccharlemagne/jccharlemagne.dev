@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
 import { fr } from '../i18n/fr';
 
 interface Props {
@@ -19,6 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a1a33" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -30,16 +32,41 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
   </head>
   <body>
+    <div class="band">
+      <SiteHeader />
+      <slot name="hero" />
+    </div>
     <main>
       <slot />
     </main>
+    <footer class="site-footer wrap">
+      <span>© {fr.site.name}</span>
+    </footer>
   </body>
 </html>
 
 <style>
-  main {
-    max-width: var(--content-width);
-    margin: 0 auto;
-    padding: var(--space-5) var(--space-3);
+  .band {
+    background:
+      radial-gradient(
+          color-mix(in srgb, var(--color-highlight) 10%, transparent) 1px,
+          transparent 1px
+        )
+        0 0 / 22px 22px,
+      var(--color-band);
+    color: var(--color-band-text);
+  }
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    border-top: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-muted);
   }
 </style>

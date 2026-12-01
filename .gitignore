@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Config locale du serveur de preview (Claude Code)
+.claude/launch.json

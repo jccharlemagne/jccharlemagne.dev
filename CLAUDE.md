@@ -76,7 +76,7 @@ src/
 │   └── global.css        # Variables CSS (couleurs, typo, espacements) et styles de base
 ├── content.config.ts
 ├── layouts/              # BaseLayout, ProjectLayout (les notes utilisent BaseLayout)
-├── components/           # ProjectCard, ProjectFacts, NoteHeader, Diagram…
+├── components/           # SiteHeader, ProjectCard, ProjectFacts, NoteHeader, Diagram…
 └── pages/
     ├── index.astro               # Pitch + études de cas
     ├── projects/[slug].astro
@@ -147,6 +147,14 @@ Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochain
 ## Design
 
 - Sobre, très lisible, mobile d'abord, clair par défaut.
+- Direction « fiche d'ingénieur contrastée » (choisie en décembre 2026) :
+  - **bandeau sombre** en haut de chaque page (en-tête, et accroche sur l'accueil), le reste sur fond blanc ;
+  - **IBM Plex Sans** pour le texte et les titres, **IBM Plex Mono** réservé aux étiquettes
+    (navigation, identifiants ADR, statuts, libellés de fiche) ; polices auto-hébergées via Fontsource ;
+  - études de cas présentées comme des cartes ADR (`ADR-001`, statut, rôle, période).
+- Palette **Bleu nuit + cyan**, définie uniquement dans `src/styles/global.css` (variables `--color-*`) :
+  bandeau `#0a1a33`, cyan `#5cd3ff` sur le bandeau, bleu `#1769d1` / `#0f52a8` sur fond clair.
+  Toute nouvelle couleur passe par une variable et doit garder un contraste WCAG AA (4,5:1 pour le texte).
 - Pas de thème sombre en v1, mais ne pas le bloquer : couleurs en variables CSS.
 - Schémas SVG **inclus en ligne** et dessinés en `currentColor` (pas de couleurs en dur) pour suivre le thème.
 - Voir aussi `CLAUDE.local.md` (non versionné) pour les références de design.
