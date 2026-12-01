@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fr } from '../i18n/fr';
+---
+
+<BaseLayout description={`${fr.site.name} — ${fr.site.tagline}`}>
+  <h1>{fr.site.name}</h1>
+  <p>{fr.site.tagline}</p>
+</BaseLayout>

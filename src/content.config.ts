@@ -1,0 +1,56 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const experiences = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/experiences' }),
+  schema: z.object({
+    company: z.string(),
+    role: z.string(),
+    start: z.coerce.date(),
+    // Absent = poste actuel.
+    end: z.coerce.date().optional(),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    // Absent pour un projet perso.
+    experience: reference('experiences').optional(),
+    role: z.string(),
+    // Texte libre, pour l'affichage uniquement (ex. « début 2026 → nov. 2026 »).
+    period: z.string(),
+    // Texte libre décrivant la composition (ex. « 6 devs, 1 PM, 1 designer »).
+    team: z.string(),
+    stack: z.array(z.string()),
+    // Croissant : 1 = la plus pertinente. Égalité départagée par `title`.
+    order: z.number().int().positive(),
+    updated: z.coerce.date().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const notes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+  }),
+});
+
+export const collections = { experiences, projects, notes, pages };
