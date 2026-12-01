@@ -1,0 +1,15 @@
+---
+import B2 from '../_B2.astro';
+import { palettes, type Palette } from '../_palettes';
+
+export function getStaticPaths() {
+  return palettes.map((palette) => ({
+    params: { slug: palette.slug },
+    props: { palette },
+  }));
+}
+
+const { palette } = Astro.props as { palette: Palette };
+---
+
+<B2 palette={palette} />
