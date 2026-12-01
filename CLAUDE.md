@@ -9,19 +9,40 @@ ajouter une étude de cas ou une note = ajouter un fichier Markdown.
 - Postes visés : Head of Engineering / CTO hands-on sur un produit SaaS ou PaaS B2B ; ouvert aux postes Staff / Lead.
 - Lecteurs : recruteurs tech, CTO, fondateurs. Ils doivent comprendre comment Jean-Cliford raisonne, pas seulement ce qu'il a livré.
 - Le site est lui-même une démonstration technique : code propre, build rapide, pas de sur-ingénierie.
+  Le dépôt est **public** : le code et l'historique de commits font partie de la démonstration.
 
 ## Choix techniques
 
-- **Astro 7**, génération statique, aucun JavaScript côté client sauf besoin explicite.
+- **Astro**, génération statique, aucun JavaScript côté client sauf besoin explicite.
+  Version stable vérifiée à l'initialisation (Astro 7 prévu), puis figée dans `package.json`.
 - Contenus en **content collections** déclarées dans `src/content.config.ts` (loader `glob`, schémas `astro/zod`).
+- **CSS natif** : variables CSS + styles scopés d'Astro. Pas de Tailwind ni de framework CSS.
 - Hébergement **Vercel** (plan Hobby, usage personnel), déploiement automatique sur push de `main`, previews par branche.
-- Domaine : **jccharlemagne.dev** (redirection `www` → domaine principal).
+- Domaine : **jccharlemagne.dev**. La redirection `www` → domaine principal se règle dans le tableau de bord Vercel,
+  pas dans le code (pas de `vercel.json` pour ça).
 
-## Langue
+## Outillage
+
+- **pnpm** ; version de Node figée dans `.nvmrc` et `engines` du `package.json`.
+- **Prettier** + `prettier-plugin-astro`.
+- **`astro check`** exécuté dans le build (`astro check && astro build`).
+- Pas d'ESLint en v1 (trop peu de TypeScript pour qu'il soit utile).
+- **commitlint** (Conventional Commits) via un hook **husky** `commit-msg`.
+
+## Workflow Git
+
+- `main` protégée : tout passe par une branche et une PR, même en solo.
+- Chaque PR a sa preview Vercel, relue avant fusion.
+
+## Langue et i18n
 
 - Contenu en **français**.
 - URL en **anglais** : `/projects/`, `/notes/`, `/about`, `/how-i-work`.
-- Une version anglaise du contenu est envisageable plus tard : ne pas fermer la porte (pas de texte en dur dans les composants quand c'est évitable).
+- i18n natif d'Astro configuré dès le départ : `defaultLocale: 'fr'`, `prefixDefaultLocale: false`.
+  Une future version anglaise vivra sous `/en/…` ; les URL françaises ne changeront jamais.
+- Pas de texte en dur dans les composants :
+  - libellés d'interface (navigation, intitulés de fiche…) dans `src/i18n/fr.ts`, un simple objet, sans bibliothèque ;
+  - texte des pages `about` et `how-i-work` en Markdown dans la collection `pages`, le `.astro` ne fait que la mise en page.
 
 ## Structure
 
@@ -30,10 +51,15 @@ src/
 ├── content/
 │   ├── experiences/      # Une expérience pro par fichier (entreprise, rôle, dates)
 │   ├── projects/         # Études de cas
-│   └── notes/            # Formats courts : choix techniques, retours d'expérience
+│   ├── notes/            # Formats courts : choix techniques, retours d'expérience
+│   └── pages/            # Texte des pages about et how-i-work
+├── assets/
+│   └── diagrams/         # Schémas SVG, inclus en ligne
+├── i18n/
+│   └── fr.ts             # Libellés d'interface
 ├── content.config.ts
-├── layouts/              # BaseLayout, ProjectLayout
-├── components/           # ProjectCard, ProjectFacts, Diagram…
+├── layouts/              # BaseLayout, ProjectLayout (les notes utilisent BaseLayout)
+├── components/           # ProjectCard, ProjectFacts, NoteHeader, Diagram…
 └── pages/
     ├── index.astro               # Pitch + études de cas
     ├── projects/[slug].astro
@@ -43,16 +69,24 @@ src/
     └── about.astro               # Parcours (expériences + études de cas liées), CV, contact
 public/
 ├── cv-jccharlemagne.pdf
-└── diagrams/                     # Schémas SVG
+└── og-default.png                # Image de partage par défaut
 ```
 
 ## Modèle de contenu
 
-- `experiences` : `company`, `role`, `start`, `end?` (vide = poste actuel).
+- `experiences` : `company`, `role`, `start`, `end?`.
+  - `start` et `end` sont de vraies dates (`z.coerce.date()`, format `2024-03` dans le frontmatter) ;
+    `end` absent = poste actuel. Les expériences sont triées par `start` décroissant.
 - `projects` : `title`, `summary`, `experience` (référence optionnelle vers `experiences` : un projet perso n'en a pas),
-  `role`, `period`, `team`, `stack[]`, `order`, `draft`.
-  `role` et `period` restent propres au projet (ex. projet IdP : début 2026 → nov. 2026, Lead puis CTO).
-- `notes` : `title`, `date`, `tags[]`, `draft`.
+  `role`, `period`, `team`, `stack[]`, `order`, `updated?`, `draft`.
+  - `role` et `period` restent propres au projet (ex. projet IdP : début 2026 → nov. 2026, Lead puis CTO).
+  - `period` : texte libre, pour l'affichage uniquement (une formulation approximative vaut mieux qu'une date inventée).
+  - `team` : texte libre décrivant la composition (ex. « 6 devs, 1 PM, 1 designer »).
+  - `order` : croissant, `1` = la plus pertinente ; non unique, égalité départagée par `title`.
+- `notes` : `title`, `summary`, `date`, `updated?`, `tags[]`, `draft`.
+  - `summary` obligatoire : sert à la liste `/notes/` et à la meta description.
+- `pages` : `title`, `summary` (meta description).
+- `updated` (date optionnelle) : affichée quand un contenu a été relu ou mis à jour.
 - Les entrées `draft: true` ne sont jamais publiées.
 - Sur l'accueil, les études de cas sont triées par `order` (pertinence), **pas regroupées par entreprise** ; l'entreprise apparaît en petit sur chaque carte.
 - La page `about` liste les expériences et, sous chacune, ses études de cas.
@@ -78,7 +112,28 @@ Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochain
 - Pas de données de clients ou de copropriétaires.
 - Ne rien inventer : pas de chiffre, de durée ou de résultat que Jean-Cliford n'a pas donné.
 
+## SEO et partage
+
+- `site` renseigné dans `astro.config` ; `lang="fr"` et URL canonique sur chaque page.
+- Sitemap via `@astrojs/sitemap`.
+- Balises Open Graph sur chaque page ; une image statique unique (`og-default.png`) au départ.
+- Flux RSS des notes : à ajouter avec la première note publiée, pas avant.
+
+## Contact et mesure d'audience
+
+- Contact : email en clair (`mailto:`), LinkedIn et GitHub. Pas de formulaire, pas d'email masqué.
+- **Pas d'analytics** en v1 (zéro JS, pas de bandeau cookies). Si besoin plus tard : solution sans cookies,
+  exception à la règle « zéro JS » documentée ici.
+
 ## Design
 
 - Sobre, très lisible, mobile d'abord, clair par défaut.
+- Pas de thème sombre en v1, mais ne pas le bloquer : couleurs en variables CSS.
+- Schémas SVG **inclus en ligne** et dessinés en `currentColor` (pas de couleurs en dur) pour suivre le thème.
 - Voir aussi `CLAUDE.local.md` (non versionné) pour les références de design.
+
+## Périmètre de la v1
+
+- Accueil, étude de cas **Identity Provider**, `about` (avec le CV).
+- `how-i-work` seulement si son texte est prêt.
+- Ensuite : notes (et flux RSS), études de cas centre de notifications et client mail.
