@@ -31,6 +31,20 @@ export const fr = {
     published: 'Publié',
     read: 'Lire',
   },
+  about: {
+    careerTitle: 'Parcours',
+    earlierTitle: 'Auparavant',
+    relatedProjects: 'Études de cas',
+    contactTitle: 'Contact',
+    present: "aujourd'hui",
+  },
+  // Liens publics. On en ajoute un dès qu'on a l'URL réelle (email, GitHub, CV…).
+  contact: [
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/jean-cliford-charlemagne-0081a013/',
+    },
+  ],
   facts: {
     role: 'Rôle',
     period: 'Période',

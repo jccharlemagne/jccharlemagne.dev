@@ -74,6 +74,8 @@ src/
 │   └── fr.ts             # Libellés d'interface
 ├── styles/
 │   └── global.css        # Variables CSS (couleurs, typo, espacements) et styles de base
+├── utils/
+│   └── dates.ts          # Formatage des dates (mois + année, en UTC)
 ├── content.config.ts
 ├── layouts/              # BaseLayout, ProjectLayout (les notes utilisent BaseLayout)
 ├── components/           # SiteHeader, ProjectCard, ProjectFacts, NoteHeader, Diagram…
