@@ -51,5 +51,6 @@ export const mock = {
 export const pistes = [
   { slug: 'a', name: 'A — Éditorial' },
   { slug: 'b', name: "B — Fiche d'ingénieur" },
+  { slug: 'b2', name: 'B2 — Ingénieur contrasté' },
   { slug: 'c', name: 'C — Grotesk' },
 ];
