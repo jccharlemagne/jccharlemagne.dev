@@ -44,6 +44,7 @@ pnpm dev              # serveur de dev
 pnpm build            # astro check + build statique dans dist/
 pnpm preview          # sert dist/
 pnpm format           # Prettier (pnpm format:check pour vérifier sans écrire)
+pnpm og-image         # Régénère og-default.png et apple-touch-icon.png
 ```
 
 Les avertissements `No files found` du loader `glob` sont normaux tant qu'une collection est vide.
@@ -92,7 +93,12 @@ src/
     └── about.astro               # Parcours (expériences + études de cas liées), CV, contact
 public/
 ├── cv-jccharlemagne.pdf
-└── og-default.png                # Image de partage par défaut
+├── favicon.svg
+├── apple-touch-icon.png          # Généré par pnpm og-image
+└── og-default.png                # Image de partage par défaut, générée par pnpm og-image
+scripts/
+├── og-image.html                 # Source de og-default.png
+└── og-image.sh
 ```
 
 ## Modèle de contenu
@@ -140,8 +146,9 @@ Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochain
 
 - `site` renseigné dans `astro.config` ; `lang="fr"` et URL canonique sur chaque page.
 - Sitemap via `@astrojs/sitemap`.
-- Balises Open Graph sur chaque page (dans `BaseLayout`) ; une image statique unique (`og-default.png`) au départ.
-  La balise `og:image` sera ajoutée quand l'image existera.
+- Balises Open Graph sur chaque page (dans `BaseLayout`), avec une image statique unique (`og-default.png`).
+- `og-default.png` et `apple-touch-icon.png` sont générées par `pnpm og-image` (Chrome headless, macOS)
+  depuis `scripts/og-image.html` et `public/favicon.svg` : les régénérer quand le titre ou la palette change.
 - Flux RSS des notes : à ajouter avec la première note publiée, pas avant.
 
 ## Contact et mesure d'audience
