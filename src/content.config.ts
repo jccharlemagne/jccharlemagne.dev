@@ -55,7 +55,14 @@ const pages = defineCollection({
     location: z.string().optional(),
     // Compétences regroupées par thème (ex. « Architecture », « Cloud et DevOps »).
     skills: z
-      .array(z.object({ group: z.string(), items: z.array(z.string()) }))
+      .array(
+        z.object({
+          group: z.string(),
+          items: z.array(z.string()),
+          // Thème mis en avant (cœur de métier) : étiquettes en bleu plein.
+          highlight: z.boolean().default(false),
+        }),
+      )
       .optional(),
     education: z
       .array(

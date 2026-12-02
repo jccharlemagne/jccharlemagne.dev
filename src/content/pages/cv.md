@@ -3,6 +3,7 @@ title: CV
 summary: CV de Jean-Cliford CHARLEMAGNE, lead engineer et architecte logiciel, CTO en 2026.
 skills:
   - group: Architecture
+    highlight: true
     items:
       - Architecture logicielle
       - Domain-Driven Design

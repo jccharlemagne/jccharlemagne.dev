@@ -118,7 +118,7 @@ scripts/
 - `notes` : `title`, `summary`, `date`, `updated?`, `tags[]`, `draft`.
   - `summary` obligatoire : sert à la liste `/notes/` et à la meta description.
 - `pages` : `title`, `summary` (meta description).
-  - `cv.md` ajoute `location`, `skills[]` (`group`, `items[]`), `education[]` (`degree`, `school`, `period`) et `languages[]` (`name`, `level`) ;
+  - `cv.md` ajoute `location`, `skills[]` (`group`, `items[]`, `highlight` pour le thème mis en avant), `education[]` (`degree`, `school`, `period`) et `languages[]` (`name`, `level`) ;
     son texte est le profil du CV. Le CV reprend aussi les expériences et les études de cas publiées :
     relancer `pnpm cv` après chaque changement de contenu.
 - `updated` (date optionnelle) : affichée quand un contenu a été relu ou mis à jour.
