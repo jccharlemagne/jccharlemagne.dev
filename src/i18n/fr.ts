@@ -38,6 +38,8 @@ export const fr = {
     contactTitle: 'Contact',
     present: "aujourd'hui",
   },
+  // Annoncé aux lecteurs d'écran sur les liens externes, qui s'ouvrent dans un nouvel onglet.
+  newTab: 'nouvel onglet',
   // Liens publics. On en ajoute un dès qu'on a l'URL réelle (email, GitHub, CV…).
   contact: [
     {

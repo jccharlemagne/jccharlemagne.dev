@@ -43,8 +43,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <span>© {fr.site.name}</span>
       <span class="links">
         {fr.contact.map((link) => (
-          <a href={link.href} rel="me">
+          <a href={link.href} target="_blank" rel="me noopener noreferrer">
             {link.label}
+            <span class="visually-hidden">{` (${fr.newTab})`}</span>
           </a>
         ))}
       </span>

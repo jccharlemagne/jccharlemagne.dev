@@ -45,8 +45,9 @@ const earlier = experiences.slice(FEATURED_COUNT);
       <ul>
         {fr.contact.map((link) => (
           <li>
-            <a href={link.href} rel="me">
+            <a href={link.href} target="_blank" rel="me noopener noreferrer">
               {link.label} <span aria-hidden="true">↗</span>
+              <span class="visually-hidden">{` (${fr.newTab})`}</span>
             </a>
           </li>
         ))}
