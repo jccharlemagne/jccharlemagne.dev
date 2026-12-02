@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Source de public/og-default.png (1200 × 630).
+  Régénérer : pnpm og-image (Chrome headless). Couleurs : palette de src/styles/global.css.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Plex Sans';
+        src: url('../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 700;
+      }
+      @font-face {
+        font-family: 'Plex Mono';
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')
+          format('woff2');
+        font-weight: 500;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        box-sizing: border-box;
+        padding: 80px 88px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(rgba(92, 211, 255, 0.1) 1.5px, transparent 1.5px) 0
+            0 / 30px 30px,
+          #0a1a33;
+        color: #e6eefb;
+        font-family: 'Plex Sans', sans-serif;
+      }
+      .brand {
+        font-family: 'Plex Mono', monospace;
+        font-size: 30px;
+      }
+      .brand span {
+        color: #5cd3ff;
+      }
+      h1 {
+        margin: 0 0 24px;
+        font-size: 84px;
+        font-weight: 650;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+      .tagline {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 0;
+        font-size: 36px;
+        color: #e6eefb;
+      }
+      .tagline::before {
+        content: '';
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #5cd3ff;
+      }
+      .stack {
+        margin: 0;
+        padding-top: 28px;
+        border-top: 2px solid rgba(230, 238, 251, 0.18);
+        font-family: 'Plex Mono', monospace;
+        font-size: 26px;
+        color: #9fb3d1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><span>~/</span>jccharlemagne.dev</div>
+    <div>
+      <h1>Jean-Cliford<br />CHARLEMAGNE</h1>
+      <p class="tagline">Lead engineer et architecte logiciel, CTO en 2026</p>
+    </div>
+    <p class="stack">Symfony · DDD · CQRS · architecture hexagonale</p>
+  </body>
+</html>
