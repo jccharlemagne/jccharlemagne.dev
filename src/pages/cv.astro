@@ -1,0 +1,336 @@
+---
+// CV imprimable, généré à partir du contenu du site (pages/cv.md, expériences, études de cas).
+// Le PDF public/cv-jccharlemagne.pdf est produit depuis cette page par `pnpm cv`.
+import { getCollection, getEntry, render } from 'astro:content';
+import '../styles/global.css';
+import { fr } from '../i18n/fr';
+import { formatRange } from '../utils/dates';
+import { getProjects } from '../utils/projects';
+
+const page = await getEntry('pages', 'cv');
+if (!page) throw new Error('src/content/pages/cv.md est introuvable.');
+const { Content: Profile } = await render(page);
+const { location, skills = [], education = [], languages = [] } = page.data;
+
+const projects = (await getProjects()).filter(({ data }) => !data.draft);
+const experiences = await Promise.all(
+  (await getCollection('experiences'))
+    .sort((a, b) => b.data.start.getTime() - a.data.start.getTime())
+    .map(async (experience) => ({
+      experience,
+      Body: (await render(experience)).Content,
+      projects: projects.filter((p) => p.data.experience?.id === experience.id),
+    })),
+);
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site);
+// Sur papier, un lien doit rester lisible : on affiche l'adresse sans protocole.
+const display = (href: string) =>
+  href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const links = [
+  { label: site.host, href: site.href },
+  ...fr.contact.filter((link) => link.external),
+];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${page.data.title} — ${fr.site.name}`}</title>
+    <meta name="description" content={page.data.summary} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <nav class="actions" aria-label={fr.nav.label}>
+      <a href="/">
+        <span aria-hidden="true">←</span> {fr.site.brand}
+      </a>
+      <a href="/cv-jccharlemagne.pdf">{fr.cv.pdf}</a>
+    </nav>
+
+    <article class="sheet">
+      <header class="head">
+        <h1>{fr.site.name}</h1>
+        <p class="tagline">{fr.site.tagline}</p>
+        <ul class="links">
+          {location && <li>{location}</li>}
+          {links.map((link) => (
+            <li>
+              <a href={link.href}>{display(link.href)}</a>
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <section>
+        <h2>{fr.cv.profile}</h2>
+        <div class="profile">
+          <Profile />
+        </div>
+      </section>
+
+      <section>
+        <h2>{fr.cv.experience}</h2>
+        {experiences.map(({ experience, Body, projects }) => (
+          <div class="job">
+            <p class="dates">
+              {formatRange(
+                experience.data.start,
+                experience.data.end,
+                fr.about.present,
+              )}
+            </p>
+            <div>
+              <h3>
+                {experience.data.role}
+                <span class="company"> · {experience.data.company}</span>
+              </h3>
+              <div class="body">
+                <Body />
+              </div>
+              {projects.map((project) => {
+                const url = new URL(`/projects/${project.id}/`, site);
+                return (
+                  <p class="case">
+                    <span class="case-label">{fr.cv.caseStudy}</span>{' '}
+                    <strong>{project.data.title}</strong> :{' '}
+                    {project.data.summary}{' '}
+                    <a href={url.href}>{display(url.href)}</a>
+                  </p>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section class="extras">
+        <div>
+          <h2>{fr.cv.skills}</h2>
+          <ul class="tags">
+            {skills.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>{fr.cv.education}</h2>
+          <ul class="plain">
+            {education.map((item) => (
+              <li>
+                <strong>{item.degree}</strong>
+                <span class="meta">
+                  {item.school} · {item.period}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>{fr.cv.languages}</h2>
+          <ul class="plain">
+            {languages.map((item) => (
+              <li>
+                <strong>{item.name}</strong>
+                <span class="meta">{item.level}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </article>
+  </body>
+</html>
+
+<style>
+  body {
+    background: var(--color-subtle);
+  }
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 1rem var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .sheet {
+    max-width: 210mm;
+    margin: 0 auto 3rem;
+    background: var(--color-paper);
+    box-shadow: 0 10px 40px -20px
+      color-mix(in srgb, var(--color-band) 45%, transparent);
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  .head {
+    padding: 11mm 15mm 9mm;
+    background: var(--color-band);
+    color: var(--color-band-text);
+  }
+  h1 {
+    margin: 0;
+    font-size: 24pt;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .tagline {
+    margin: 0.35rem 0 0.9rem;
+    font-size: 12pt;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+  }
+  .links a {
+    color: var(--color-highlight);
+    text-decoration: none;
+  }
+  section {
+    padding: 7mm 15mm 0;
+  }
+  section:last-child {
+    padding-bottom: 10mm;
+  }
+  h2 {
+    margin: 0 0 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1.5px solid var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-strong);
+  }
+  .profile :global(p) {
+    margin: 0;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 38mm 1fr;
+    gap: 0 5mm;
+    padding: 0.55rem 0;
+    break-inside: avoid;
+  }
+  .job + .job {
+    border-top: 1px solid var(--color-line);
+  }
+  .dates {
+    margin: 0.1rem 0 0;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: var(--color-muted);
+  }
+  h3 {
+    margin: 0;
+    font-size: 10.5pt;
+  }
+  .company {
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .body :global(p),
+  .body :global(ul) {
+    margin: 0.25rem 0 0;
+  }
+  .body :global(ul) {
+    padding-left: 1rem;
+  }
+  .case {
+    margin: 0.4rem 0 0;
+    padding: 0.35rem 0.6rem;
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-subtle);
+  }
+  .case-label {
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent-strong);
+  }
+  .extras {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 6mm;
+    break-inside: avoid;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+  }
+  .plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plain li + li {
+    margin-top: 0.35rem;
+  }
+  .plain strong {
+    display: block;
+    font-weight: 600;
+  }
+  .meta {
+    font-size: 9pt;
+    color: var(--color-muted);
+  }
+  .case a {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+  }
+
+  /* Le bandeau touche le bord en haut de la première page ; marges normales ensuite. */
+  @page {
+    size: A4;
+    margin: 12mm 0;
+  }
+  @page :first {
+    margin-top: 0;
+  }
+  @media print {
+    body {
+      background: none;
+    }
+    .actions {
+      display: none;
+    }
+    .sheet {
+      max-width: none;
+      margin: 0;
+      box-shadow: none;
+    }
+    /* Garde le bandeau sombre à l'impression et dans le PDF. */
+    .head {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>

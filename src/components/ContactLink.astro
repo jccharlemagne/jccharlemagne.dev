@@ -1,0 +1,21 @@
+---
+import { fr } from '../i18n/fr';
+
+interface Props {
+  link: (typeof fr.contact)[number];
+  /** Affiche une flèche ↗ sur les liens externes. */
+  arrow?: boolean;
+}
+
+const { link, arrow = false } = Astro.props;
+---
+
+{link.external ? (
+  <a href={link.href} target="_blank" rel="me noopener noreferrer">
+    {link.label}
+    {arrow && <span aria-hidden="true"> ↗</span>}
+    <span class="visually-hidden">{` (${fr.newTab})`}</span>
+  </a>
+) : (
+  <a href={link.href}>{link.label}</a>
+)}

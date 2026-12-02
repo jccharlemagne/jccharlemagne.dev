@@ -45,6 +45,7 @@ pnpm build            # astro check + build statique dans dist/
 pnpm preview          # sert dist/
 pnpm format           # Prettier (pnpm format:check pour vérifier sans écrire)
 pnpm og-image         # Régénère og-default.png et apple-touch-icon.png
+pnpm cv               # Régénère public/cv-jccharlemagne.pdf depuis la page /cv/
 ```
 
 Les avertissements `No files found` du loader `glob` sont normaux tant qu'une collection est vide.
@@ -90,15 +91,17 @@ src/
     ├── notes/index.astro
     ├── notes/[slug].astro
     ├── how-i-work.astro          # Façon de diriger une équipe tech
-    └── about.astro               # Parcours (expériences + études de cas liées), CV, contact
+    ├── about.astro               # Parcours (expériences + études de cas liées), CV, contact
+    └── cv.astro                  # CV imprimable (noindex, hors sitemap), source du PDF
 public/
-├── cv-jccharlemagne.pdf
+├── cv-jccharlemagne.pdf          # Généré par pnpm cv
 ├── favicon.svg
 ├── apple-touch-icon.png          # Généré par pnpm og-image
 └── og-default.png                # Image de partage par défaut, générée par pnpm og-image
 scripts/
 ├── og-image.html                 # Source de og-default.png
-└── og-image.sh
+├── og-image.sh
+└── cv.sh                         # Imprime /cv/ en PDF (Chrome headless)
 ```
 
 ## Modèle de contenu
@@ -115,6 +118,9 @@ scripts/
 - `notes` : `title`, `summary`, `date`, `updated?`, `tags[]`, `draft`.
   - `summary` obligatoire : sert à la liste `/notes/` et à la meta description.
 - `pages` : `title`, `summary` (meta description).
+  - `cv.md` ajoute `location`, `skills[]`, `education[]` (`degree`, `school`, `period`) et `languages[]` (`name`, `level`) ;
+    son texte est le profil du CV. Le CV reprend aussi les expériences et les études de cas publiées :
+    relancer `pnpm cv` après chaque changement de contenu.
 - `updated` (date optionnelle) : affichée quand un contenu a été relu ou mis à jour.
 - Les entrées `draft: true` ne sont jamais publiées.
 - Sur l'accueil, les études de cas sont triées par `order` (pertinence), **pas regroupées par entreprise** ; l'entreprise apparaît en petit sur chaque carte.

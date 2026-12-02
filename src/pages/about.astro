@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactLink from '../components/ContactLink.astro';
 import { fr } from '../i18n/fr';
 import { formatRange } from '../utils/dates';
 import { getProjects } from '../utils/projects';
@@ -44,10 +45,7 @@ const earlier = experiences.slice(FEATURED_COUNT);
       <ul>
         {fr.contact.map((link) => (
           <li>
-            <a href={link.href} target="_blank" rel="me noopener noreferrer">
-              {link.label} <span aria-hidden="true">↗</span>
-              <span class="visually-hidden">{` (${fr.newTab})`}</span>
-            </a>
+            <ContactLink link={link} arrow />
           </li>
         ))}
       </ul>
@@ -160,7 +158,7 @@ const earlier = experiences.slice(FEATURED_COUNT);
   .contact li + li {
     margin-top: 0.5rem;
   }
-  .contact a {
+  .contact :global(a) {
     font-weight: 600;
     text-decoration: none;
   }

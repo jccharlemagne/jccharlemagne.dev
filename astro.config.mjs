@@ -13,5 +13,9 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    // Le CV est une version imprimable de la page about : pas dans le sitemap.
+    sitemap({ filter: (page) => !page.endsWith('/cv/') }),
+  ],
 });

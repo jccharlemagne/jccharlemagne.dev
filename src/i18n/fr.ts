@@ -41,14 +41,26 @@ export const fr = {
     contactTitle: 'Contact',
     present: "aujourd'hui",
   },
+  cv: {
+    profile: 'Profil',
+    experience: 'Expérience',
+    caseStudy: 'Étude de cas',
+    skills: 'Compétences',
+    education: 'Formation',
+    languages: 'Langues',
+    pdf: 'Télécharger le PDF',
+  },
   // Annoncé aux lecteurs d'écran sur les liens externes, qui s'ouvrent dans un nouvel onglet.
   newTab: 'nouvel onglet',
   // Liens publics. On en ajoute un dès qu'on a l'URL réelle (email, GitHub, CV…).
+  // `external` : s'ouvre dans un nouvel onglet (annoncé aux lecteurs d'écran).
   contact: [
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/jean-cliford-charlemagne-0081a013/',
+      external: true,
     },
+    { label: 'CV (PDF)', href: '/cv-jccharlemagne.pdf', external: false },
   ],
   facts: {
     role: 'Rôle',

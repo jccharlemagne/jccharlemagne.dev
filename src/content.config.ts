@@ -51,6 +51,22 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    // Champs propres au CV (pages/cv.md).
+    location: z.string().optional(),
+    skills: z.array(z.string()).optional(),
+    education: z
+      .array(
+        z.object({
+          degree: z.string(),
+          school: z.string(),
+          // Texte libre, ex. « 2008 – 2010 ».
+          period: z.string(),
+        }),
+      )
+      .optional(),
+    languages: z
+      .array(z.object({ name: z.string(), level: z.string() }))
+      .optional(),
   }),
 });
 
