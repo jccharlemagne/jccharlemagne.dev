@@ -60,6 +60,11 @@ export const fr = {
       href: 'https://www.linkedin.com/in/jean-cliford-charlemagne-0081a013/',
       external: true,
     },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/jccharlemagne',
+      external: true,
+    },
     { label: 'CV (PDF)', href: '/cv-jccharlemagne.pdf', external: false },
   ],
   facts: {

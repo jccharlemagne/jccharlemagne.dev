@@ -1,7 +1,6 @@
 ---
 title: CV
 summary: CV de Jean-Cliford CHARLEMAGNE, lead engineer et architecte logiciel, CTO en 2026.
-location: Clichy, Île-de-France
 skills:
   - Architecture logicielle
   - Symfony / PHP
