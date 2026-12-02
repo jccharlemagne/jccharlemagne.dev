@@ -33,23 +33,10 @@ const earlier = experiences.slice(FEATURED_COUNT);
     <p class="lede">{page.data.summary}</p>
   </section>
 
-  <div class="wrap layout">
+  <div class="wrap intro">
     <article class="prose">
       <Content />
     </article>
-
-    <aside class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="label">
-        {fr.about.contactTitle}
-      </h2>
-      <ul>
-        {fr.contact.map((link) => (
-          <li>
-            <ContactLink link={link} display="both" arrow />
-          </li>
-        ))}
-      </ul>
-    </aside>
   </div>
 
   <section class="wrap career" aria-labelledby="career-title">
@@ -113,6 +100,17 @@ const earlier = experiences.slice(FEATURED_COUNT);
       </>
     )}
   </section>
+
+  <section class="wrap contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">{fr.about.contactTitle}</h2>
+    <ul>
+      {fr.contact.map((link) => (
+        <li>
+          <ContactLink link={link} display="both" arrow />
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>
 
 <style>
@@ -135,28 +133,24 @@ const earlier = experiences.slice(FEATURED_COUNT);
     color: var(--color-band-text);
   }
 
-  .layout {
-    display: grid;
-    gap: 2rem;
+  .intro {
     padding-top: clamp(2.5rem, 6vw, 4rem);
   }
-  @media (min-width: 52rem) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr) 14rem;
-      gap: 4rem;
-    }
+  .contact {
+    padding-top: clamp(2.5rem, 6vw, 4rem);
   }
   .contact h2 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
   }
   .contact ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
     margin: 0;
     padding: 1rem 0 0;
     border-top: 3px solid var(--color-accent);
     list-style: none;
-  }
-  .contact li + li {
-    margin-top: 0.5rem;
   }
   .contact :global(a) {
     font-weight: 600;

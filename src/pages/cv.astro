@@ -28,7 +28,7 @@ const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site);
 // Sur papier, un lien doit rester lisible : on affiche l'adresse sans protocole.
 const display = (href: string) =>
-  href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  href.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '');
 // En-tête : des logos cliquables (le PDF garde les liens), nommés pour les lecteurs d'écran.
 const links: { label: string; href: string; icon: IconName }[] = [
   { label: fr.cv.site, href: site.href, icon: 'site' },
@@ -154,6 +154,23 @@ const links: { label: string; href: string; icon: IconName }[] = [
             ))}
           </ul>
         </div>
+      </section>
+
+      <section class="contacts">
+        <h2>{fr.cv.links}</h2>
+        <dl>
+          {links.map((link) => (
+            <div>
+              <dt>
+                <ContactIcon name={link.icon} />
+                <span class="visually-hidden">{link.label}</span>
+              </dt>
+              <dd>
+                <a href={link.href}>{display(link.href)}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </article>
   </body>
@@ -331,6 +348,32 @@ const links: { label: string; href: string; icon: IconName }[] = [
   .meta {
     font-size: 9pt;
     color: var(--color-muted);
+  }
+  .contacts {
+    break-inside: avoid;
+  }
+  .contacts dl {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.35rem 12mm;
+    margin: 0;
+  }
+  .contacts dl > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .contacts dt {
+    font-size: 11pt;
+    color: var(--color-accent-strong);
+  }
+  .contacts dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+  }
+  .contacts a {
+    text-decoration: none;
   }
   .case a {
     display: block;

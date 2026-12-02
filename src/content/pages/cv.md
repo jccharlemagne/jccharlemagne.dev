@@ -20,7 +20,7 @@ languages:
   - name: Français
     level: langue maternelle
   - name: Anglais
-    level: usage professionnel limité
+    level: usage professionnel
 ---
 
 Développeur depuis 2006 et Lead Software Engineer depuis 2019, je conçois des architectures qui
