@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { fr } from '../i18n/fr';
+import { adrId } from '../utils/projects';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -9,14 +10,15 @@ interface Props {
 }
 
 const { project, index } = Astro.props;
-const { title, summary, role, period } = project.data;
-const adrId = `ADR-${String(index + 1).padStart(3, '0')}`;
+const { title, summary, role, period, draft } = project.data;
 ---
 
 <article class="card">
   <header>
-    <span class="id">{adrId}</span>
-    <span class="status">{fr.project.published}</span>
+    <span class="id">{adrId(index)}</span>
+    <span class="status" class:list={{ draft }}>
+      {draft ? fr.project.draft : fr.project.published}
+    </span>
   </header>
   <h3>
     <a href={`/projects/${project.id}/`}>{title}</a>
@@ -77,6 +79,10 @@ const adrId = `ADR-${String(index + 1).padStart(3, '0')}`;
     background: var(--color-accent-bg);
     color: var(--color-accent-strong);
     font-weight: 500;
+  }
+  .status.draft {
+    background: var(--color-subtle);
+    color: var(--color-muted);
   }
   h3 {
     margin: 0;

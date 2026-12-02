@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fr } from '../i18n/fr';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { role, period, team, stack } = Astro.props.project.data;
+---
+
+<dl class="facts">
+  <div>
+    <dt class="label">{fr.facts.role}</dt>
+    <dd>{role}</dd>
+  </div>
+  <div>
+    <dt class="label">{fr.facts.period}</dt>
+    <dd>{period}</dd>
+  </div>
+  <div>
+    <dt class="label">{fr.facts.team}</dt>
+    <dd>{team}</dd>
+  </div>
+  <div class="stack">
+    <dt class="label">{fr.facts.stack}</dt>
+    <dd>
+      <ul>
+        {stack.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </dd>
+  </div>
+</dl>
+
+<style>
+  .facts {
+    display: grid;
+    gap: 1rem 2rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-band-line);
+  }
+  @media (min-width: 40rem) {
+    .facts {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+    .stack {
+      grid-column: 1 / -1;
+    }
+  }
+  .label {
+    color: var(--color-band-muted);
+  }
+  dd {
+    margin: 0.25rem 0 0;
+    font-weight: 500;
+    color: var(--color-band-text);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--color-band-line);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+</style>
