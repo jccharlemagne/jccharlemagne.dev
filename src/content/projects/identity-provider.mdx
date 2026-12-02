@@ -1,7 +1,8 @@
 ---
-# Brouillon : visible avec `pnpm dev`, jamais publié tant que `draft: true`.
 title: Identity Provider
-summary: À rédiger.
+summary: >-
+  Deux logiciels SaaS, deux authentifications, les mêmes utilisateurs : un fournisseur d'identité
+  OAuth2 maison pour donner une identité unique à chacun et débloquer les services partagés.
 role: Lead Software Engineer, puis CTO
 period: fin 2025 → nov. 2026
 team: 2 personnes, dont moi
@@ -11,12 +12,16 @@ stack:
   - JWT
   - league/oauth2-server
 order: 1
-draft: true
+draft: false
 ---
 
 import Diagram from '../../components/Diagram.astro';
 
-À rédiger : le chapeau, deux ou trois phrases sur le problème et la décision.
+Syment et Door-In, deux logiciels SaaS utilisés par les mêmes gestionnaires de copropriété,
+avaient chacun leur authentification. Pour lancer des services partagés entre les deux, il fallait
+savoir de façon sûre qui les appelait. À deux, nous avons construit un fournisseur d'identité
+OAuth2 en Symfony et migré les comptes au fil des connexions, sans demander à personne de changer
+de mot de passe.
 
 ## Contexte
 
@@ -144,8 +149,16 @@ seul type de jeton, que chaque service sait vérifier seul.**
 
 ### Ce qui a bien marché
 
-À rédiger.
+- **La migration au fil des connexions.** Personne n'a eu à réinitialiser son mot de passe, et
+  l'écran de connexion n'a pas changé.
+- **La bascule progressive par drapeau.** Activer les jetons de l'IdP utilisateur par
+  utilisateur, puis pour tous, a permis de basculer sans tout jouer d'un coup.
+- **Le standard OAuth2.** Les macro-services vérifient les jetons avec des outils standard, et
+  passer plus tard à Keycloak ou à Auth0 reste possible.
 
 ### Ce que je referais différemment
 
-À rédiger.
+- **Outiller le suivi de la migration dès le départ**, avec un tableau de bord pour savoir à
+  tout moment où elle en est.
+- **Prévoir plus tôt les comptes sans email**, ou permettre un autre mode de connexion que
+  l'email.
