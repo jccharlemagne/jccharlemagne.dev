@@ -1,0 +1,460 @@
+---
+// CV imprimable, généré à partir du contenu du site (pages/cv.md, expériences, études de cas).
+// Le PDF public/cv-jccharlemagne.pdf est produit depuis cette page par `pnpm cv`.
+import { getCollection, getEntry, render } from 'astro:content';
+import '../styles/global.css';
+import { fr } from '../i18n/fr';
+import { formatRange } from '../utils/dates';
+import { getProjects } from '../utils/projects';
+import ContactIcon, { type IconName } from '../components/ContactIcon.astro';
+
+const page = await getEntry('pages', 'cv');
+if (!page) throw new Error('src/content/pages/cv.md est introuvable.');
+const { Content: Profile } = await render(page);
+const { location, skills = [], education = [], languages = [] } = page.data;
+
+const projects = (await getProjects()).filter(({ data }) => !data.draft);
+// Les postes les plus récents sont détaillés (SYMENT et Smallable) ; les plus
+// anciens tiennent sur une ligne, comme « Auparavant » sur la page about.
+const DETAILED_COUNT = 4;
+const experiences = await Promise.all(
+  (await getCollection('experiences'))
+    .sort((a, b) => b.data.start.getTime() - a.data.start.getTime())
+    .map(async (experience, index) => ({
+      experience,
+      detailed: index < DETAILED_COUNT,
+      Body: (await render(experience)).Content,
+      projects: projects.filter((p) => p.data.experience?.id === experience.id),
+    })),
+);
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site);
+// Sur papier, un lien doit rester lisible : on affiche l'adresse sans protocole.
+const display = (href: string) =>
+  href.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '');
+// En-tête : des logos cliquables (le PDF garde les liens), nommés pour les lecteurs d'écran.
+const links: { label: string; href: string; icon: IconName }[] = [
+  { label: fr.cv.site, href: site.href, icon: 'site' },
+  ...fr.contact.flatMap((link) =>
+    'icon' in link && link.icon !== 'cv'
+      ? [{ label: link.label, href: link.href, icon: link.icon }]
+      : [],
+  ),
+];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${page.data.title} — ${fr.site.name}`}</title>
+    <meta name="description" content={page.data.summary} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <nav class="actions" aria-label={fr.nav.label}>
+      <a href="/">
+        <span aria-hidden="true">←</span> {fr.site.brand}
+      </a>
+      <a href="/cv-jccharlemagne.pdf">{fr.cv.pdf}</a>
+    </nav>
+
+    <article class="sheet">
+      <header class="head">
+        <h1>{fr.site.name}</h1>
+        <p class="tagline">{fr.site.tagline}</p>
+        <ul class="links">
+          {location && <li>{location}</li>}
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-label={link.label}
+                title={display(link.href)}
+              >
+                <ContactIcon name={link.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <section>
+        <h2>{fr.cv.profile}</h2>
+        <div class="profile">
+          <Profile />
+        </div>
+      </section>
+
+      <section>
+        <h2>{fr.cv.experience}</h2>
+        {experiences.map(({ experience, detailed, Body, projects }) => (
+          <div class:list={['job', { compact: !detailed }]}>
+            <p class="dates">
+              {formatRange(
+                experience.data.start,
+                experience.data.end,
+                fr.about.present,
+              )}
+            </p>
+            <div>
+              <h3>
+                {experience.data.role}
+                <span class="company"> · {experience.data.company}</span>
+              </h3>
+              {detailed && (
+                <div class="body">
+                  <Body />
+                </div>
+              )}
+              {projects.map((project) => {
+                const url = new URL(`/projects/${project.id}/`, site);
+                return (
+                  <p class="case">
+                    <span class="case-label">{fr.cv.caseStudy}</span>{' '}
+                    <strong>{project.data.title}</strong> :{' '}
+                    {project.data.summary}{' '}
+                    <a href={url.href}>{display(url.href)}</a>
+                  </p>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section class="skills">
+        <h2>{fr.cv.skills}</h2>
+        <div class="cards">
+          {skills.map(({ group, items, highlight }) => (
+            <div class="card">
+              <h3>{group}</h3>
+              <ul class:list={['chips', { highlight }]}>
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="extras">
+        <div>
+          <h2>{fr.cv.education}</h2>
+          <ul class="plain">
+            {education.map((item) => (
+              <li>
+                <strong>{item.degree}</strong>
+                <span class="meta">
+                  {item.school} · {item.period}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>{fr.cv.languages}</h2>
+          <ul class="plain">
+            {languages.map((item) => (
+              <li>
+                <strong>{item.name}</strong>
+                <span class="meta">{item.level}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="contacts">
+        <h2>{fr.cv.links}</h2>
+        <dl>
+          {links.map((link) => (
+            <div>
+              <dt>
+                <ContactIcon name={link.icon} />
+                <span class="visually-hidden">{link.label}</span>
+              </dt>
+              <dd>
+                <a href={link.href}>{display(link.href)}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </article>
+  </body>
+</html>
+
+<style>
+  body {
+    background: var(--color-subtle);
+  }
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 1rem var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .sheet {
+    max-width: 210mm;
+    margin: 0 auto 3rem;
+    background: var(--color-paper);
+    box-shadow: 0 10px 40px -20px
+      color-mix(in srgb, var(--color-band) 45%, transparent);
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  /* Nom et titre à gauche, logos en haut à droite. */
+  .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 8mm;
+    padding: 11mm 15mm 9mm;
+    background: var(--color-band);
+    color: var(--color-band-text);
+  }
+  .head h1,
+  .head .tagline {
+    grid-column: 1;
+  }
+  .head .links {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 0.35rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24pt;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .tagline {
+    margin: 0.35rem 0 0;
+    font-size: 12pt;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+  }
+  .links a {
+    display: block;
+    font-size: 15pt;
+    color: var(--color-highlight);
+  }
+  .links a:hover {
+    color: var(--color-highlight-hover);
+  }
+  section {
+    padding: 7mm 15mm 0;
+  }
+  section:last-child {
+    padding-bottom: 10mm;
+  }
+  h2 {
+    margin: 0 0 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1.5px solid var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-strong);
+  }
+  .profile :global(p) {
+    margin: 0;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 38mm 1fr;
+    gap: 0 5mm;
+    padding: 0.55rem 0;
+    break-inside: avoid;
+  }
+  .job.compact {
+    padding: 0.3rem 0;
+  }
+  .job + .job {
+    border-top: 1px solid var(--color-line);
+  }
+  .dates {
+    margin: 0.1rem 0 0;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: var(--color-muted);
+  }
+  h3 {
+    margin: 0;
+    font-size: 10.5pt;
+  }
+  .company {
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .body :global(p),
+  .body :global(ul) {
+    margin: 0.25rem 0 0;
+  }
+  .body :global(ul) {
+    padding-left: 1rem;
+  }
+  .case {
+    margin: 0.4rem 0 0;
+    padding: 0.35rem 0.6rem;
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-subtle);
+  }
+  .case-label {
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent-strong);
+  }
+  /* Une carte par thème, sur deux colonnes, dans l'esprit des cartes ADR de l'accueil. */
+  .skills h2 {
+    break-after: avoid;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5mm;
+  }
+  .card {
+    break-inside: avoid;
+    padding: 2mm 3mm 2.5mm;
+    border: 1px solid var(--color-line);
+    border-top: 2.5px solid var(--color-accent);
+    border-radius: 4px;
+  }
+  .card h3 {
+    margin: 0 0 1.5mm;
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent-strong);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Une compétence ne se coupe jamais en fin de ligne (« GitHub Actions »). */
+  .chips li {
+    padding: 0.2mm 1.6mm;
+    border: 1px solid var(--color-line);
+    border-radius: 3px;
+    font-size: 8.5pt;
+    white-space: nowrap;
+  }
+  .chips.highlight li {
+    border-color: var(--color-accent-bg);
+    background: var(--color-accent-bg);
+    color: var(--color-accent-strong);
+    font-weight: 600;
+  }
+  .extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    break-inside: avoid;
+  }
+  .plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plain li + li {
+    margin-top: 0.35rem;
+  }
+  .plain strong {
+    display: block;
+    font-weight: 600;
+  }
+  .meta {
+    font-size: 9pt;
+    color: var(--color-muted);
+  }
+  .contacts {
+    break-inside: avoid;
+  }
+  .contacts dl {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.35rem 12mm;
+    margin: 0;
+  }
+  .contacts dl > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .contacts dt {
+    font-size: 11pt;
+    color: var(--color-accent-strong);
+  }
+  .contacts dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+  }
+  .contacts a {
+    text-decoration: none;
+  }
+  .case a {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+  }
+
+  /* Le bandeau touche le bord en haut de la première page ; marges normales ensuite. */
+  @page {
+    size: A4;
+    margin: 12mm 0;
+  }
+  @page :first {
+    margin-top: 0;
+  }
+  @media print {
+    body {
+      background: none;
+    }
+    .actions {
+      display: none;
+    }
+    .sheet {
+      max-width: none;
+      margin: 0;
+      box-shadow: none;
+    }
+    /* Garde les fonds colorés à l'impression et dans le PDF. */
+    .head,
+    .chips.highlight li {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>

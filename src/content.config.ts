@@ -51,6 +51,32 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    // Champs propres au CV (pages/cv.md).
+    location: z.string().optional(),
+    // Compétences regroupées par thème (ex. « Architecture », « Cloud et DevOps »).
+    skills: z
+      .array(
+        z.object({
+          group: z.string(),
+          items: z.array(z.string()),
+          // Thème mis en avant (cœur de métier) : étiquettes en bleu plein.
+          highlight: z.boolean().default(false),
+        }),
+      )
+      .optional(),
+    education: z
+      .array(
+        z.object({
+          degree: z.string(),
+          school: z.string(),
+          // Texte libre, ex. « 2008 – 2010 ».
+          period: z.string(),
+        }),
+      )
+      .optional(),
+    languages: z
+      .array(z.object({ name: z.string(), level: z.string() }))
+      .optional(),
   }),
 });
 

@@ -38,16 +38,51 @@ export const fr = {
     careerTitle: 'Parcours',
     earlierTitle: 'Auparavant',
     relatedProjects: 'Études de cas',
-    contactTitle: 'Contact',
     present: "aujourd'hui",
+  },
+  cv: {
+    // Nom du lien vers le site, annoncé à la place de l'icône.
+    site: 'Portfolio',
+    links: 'Liens',
+    profile: 'Profil',
+    experience: 'Expérience',
+    caseStudy: 'Étude de cas',
+    skills: 'Compétences',
+    education: 'Formation',
+    languages: 'Langues',
+    pdf: 'Télécharger le PDF',
   },
   // Annoncé aux lecteurs d'écran sur les liens externes, qui s'ouvrent dans un nouvel onglet.
   newTab: 'nouvel onglet',
   // Liens publics. On en ajoute un dès qu'on a l'URL réelle (email, GitHub, CV…).
+  // `external` : s'ouvre dans un nouvel onglet (annoncé aux lecteurs d'écran).
   contact: [
+    // Email en clair : le libellé est l'adresse elle-même.
+    {
+      label: 'jeancliford.charlemagne@gmail.com',
+      href: 'mailto:jeancliford.charlemagne@gmail.com',
+      external: false,
+      icon: 'email',
+    },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/jean-cliford-charlemagne-0081a013/',
+      external: true,
+      icon: 'linkedin',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/jccharlemagne',
+      external: true,
+      icon: 'github',
+    },
+    {
+      label: 'CV',
+      href: '/cv-jccharlemagne.pdf',
+      external: false,
+      icon: 'cv',
+      // Précisé aux lecteurs d'écran : le lien ouvre un PDF.
+      hint: 'PDF',
     },
   ],
   facts: {

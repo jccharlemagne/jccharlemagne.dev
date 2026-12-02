@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "astro": "astro",
     "prepare": "husky",
-    "og-image": "sh scripts/og-image.sh"
+    "og-image": "sh scripts/og-image.sh",
+    "cv": "sh scripts/cv.sh"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

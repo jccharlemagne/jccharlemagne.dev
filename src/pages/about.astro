@@ -15,7 +15,7 @@ const experiences = (await getCollection('experiences')).sort(
 const projects = await getProjects();
 
 // Les postes les plus récents sont détaillés, les plus anciens tiennent sur une ligne.
-const FEATURED_COUNT = 3;
+const FEATURED_COUNT = 4;
 const featured = await Promise.all(
   experiences.slice(0, FEATURED_COUNT).map(async (experience) => ({
     experience,
@@ -32,26 +32,10 @@ const earlier = experiences.slice(FEATURED_COUNT);
     <p class="lede">{page.data.summary}</p>
   </section>
 
-  <div class="wrap layout">
+  <div class="wrap intro">
     <article class="prose">
       <Content />
     </article>
-
-    <aside class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="label">
-        {fr.about.contactTitle}
-      </h2>
-      <ul>
-        {fr.contact.map((link) => (
-          <li>
-            <a href={link.href} target="_blank" rel="me noopener noreferrer">
-              {link.label} <span aria-hidden="true">↗</span>
-              <span class="visually-hidden">{` (${fr.newTab})`}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </aside>
   </div>
 
   <section class="wrap career" aria-labelledby="career-title">
@@ -137,34 +121,9 @@ const earlier = experiences.slice(FEATURED_COUNT);
     color: var(--color-band-text);
   }
 
-  .layout {
-    display: grid;
-    gap: 2rem;
+  .intro {
     padding-top: clamp(2.5rem, 6vw, 4rem);
   }
-  @media (min-width: 52rem) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr) 14rem;
-      gap: 4rem;
-    }
-  }
-  .contact h2 {
-    margin: 0 0 0.75rem;
-  }
-  .contact ul {
-    margin: 0;
-    padding: 1rem 0 0;
-    border-top: 3px solid var(--color-accent);
-    list-style: none;
-  }
-  .contact li + li {
-    margin-top: 0.5rem;
-  }
-  .contact a {
-    font-weight: 600;
-    text-decoration: none;
-  }
-
   .career {
     padding-top: clamp(2.5rem, 6vw, 4rem);
   }

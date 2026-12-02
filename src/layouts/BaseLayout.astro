@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
+import ContactLink from '../components/ContactLink.astro';
 import { fr } from '../i18n/fr';
 
 interface Props {
@@ -54,10 +55,7 @@ const ogImage = new URL('/og-default.png', Astro.site);
       <span>© {fr.site.name}</span>
       <span class="links">
         {fr.contact.map((link) => (
-          <a href={link.href} target="_blank" rel="me noopener noreferrer">
-            {link.label}
-            <span class="visually-hidden">{` (${fr.newTab})`}</span>
-          </a>
+          <ContactLink link={link} display="icon" />
         ))}
       </span>
     </footer>
@@ -78,10 +76,18 @@ const ogImage = new URL('/og-default.png', Astro.site);
   .site-footer .links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.25rem 1.25rem;
   }
-  .site-footer a {
+  .site-footer :global(a) {
     color: var(--color-text);
+  }
+  .site-footer :global(a:hover) {
+    color: var(--color-accent);
+  }
+  .site-footer :global(.contact-icon) {
+    width: 1.25rem;
+    height: 1.25rem;
   }
   .site-footer {
     display: flex;
