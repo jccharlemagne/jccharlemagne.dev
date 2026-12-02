@@ -3,6 +3,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fr } from '../i18n/fr';
 import { formatRange } from '../utils/dates';
+import { getProjects } from '../utils/projects';
 
 const page = await getEntry('pages', 'about');
 if (!page) throw new Error('src/content/pages/about.md est introuvable.');
@@ -11,7 +12,7 @@ const { Content } = await render(page);
 const experiences = (await getCollection('experiences')).sort(
   (a, b) => b.data.start.getTime() - a.data.start.getTime(),
 );
-const projects = await getCollection('projects', ({ data }) => !data.draft);
+const projects = await getProjects();
 
 // Les postes les plus récents sont détaillés, les plus anciens tiennent sur une ligne.
 const FEATURED_COUNT = 3;
@@ -19,9 +20,7 @@ const featured = await Promise.all(
   experiences.slice(0, FEATURED_COUNT).map(async (experience) => ({
     experience,
     Body: (await render(experience)).Content,
-    projects: projects
-      .filter((p) => p.data.experience?.id === experience.id)
-      .sort((a, b) => a.data.order - b.data.order),
+    projects: projects.filter((p) => p.data.experience?.id === experience.id),
   })),
 );
 const earlier = experiences.slice(FEATURED_COUNT);
@@ -148,12 +147,6 @@ const earlier = experiences.slice(FEATURED_COUNT);
       grid-template-columns: minmax(0, 1fr) 14rem;
       gap: 4rem;
     }
-  }
-  .prose {
-    max-width: var(--text-width);
-  }
-  .prose :global(p) {
-    margin: 0 0 1.1em;
   }
   .contact h2 {
     margin: 0 0 0.75rem;

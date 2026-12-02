@@ -1,0 +1,108 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import ProjectFacts from '../components/ProjectFacts.astro';
+import { fr } from '../i18n/fr';
+import { formatMonthYear } from '../utils/dates';
+import { adrId } from '../utils/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Position dans la liste triée, pour l'identifiant ADR. */
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const { title, summary, draft, updated } = project.data;
+const experience = project.data.experience
+  ? await getEntry(project.data.experience)
+  : undefined;
+---
+
+<BaseLayout title={title} description={summary}>
+  <section class="hero wrap" slot="hero">
+    <p class="meta">
+      <span class="id">{adrId(index)}</span>
+      <span class="status" class:list={{ draft }}>
+        {draft ? fr.project.draft : fr.project.published}
+      </span>
+      {experience && <span>{experience.data.company}</span>}
+    </p>
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+    <ProjectFacts project={project} />
+  </section>
+
+  <div class="wrap body">
+    {updated && (
+      <p class="updated label">
+        {fr.project.updated} {formatMonthYear(updated)}
+      </p>
+    )}
+    <article class="prose">
+      <slot />
+    </article>
+    <p class="back">
+      <a href="/#etudes-de-cas">
+        <span aria-hidden="true">←</span> {fr.project.backToList}
+      </a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: clamp(2.5rem, 7vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 6vw, 3.5rem);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-band-muted);
+  }
+  .id {
+    color: var(--color-highlight);
+  }
+  .status {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--color-highlight);
+    border-radius: 3px;
+    color: var(--color-highlight);
+  }
+  .status.draft {
+    border-color: var(--color-band-muted);
+    color: var(--color-band-muted);
+  }
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 6vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+  .lede {
+    max-width: 40rem;
+    margin: 0 0 2rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--color-band-text);
+  }
+  .body {
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  .updated {
+    margin: 0 0 1.5rem;
+  }
+  .back {
+    margin: 3rem 0 0;
+    font-weight: 600;
+  }
+  .back a {
+    text-decoration: none;
+  }
+</style>

@@ -29,7 +29,10 @@ export const fr = {
   },
   project: {
     published: 'Publié',
+    draft: 'Brouillon',
     read: 'Lire',
+    updated: 'Mis à jour en',
+    backToList: 'Toutes les études de cas',
   },
   about: {
     careerTitle: 'Parcours',

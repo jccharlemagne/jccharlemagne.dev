@@ -122,3 +122,86 @@ pre {
   white-space: nowrap;
   border: 0;
 }
+
+/* Texte long rendu depuis le Markdown (pages, études de cas, notes). */
+.prose {
+  max-width: var(--text-width);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote {
+  margin: 0 0 1.1em;
+}
+.prose h2 {
+  margin: 2.5em 0 0.75em;
+  font-size: 1.6rem;
+}
+.prose h3 {
+  margin: 2em 0 0.5em;
+  font-size: 1.25rem;
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+.prose blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-muted);
+}
+.prose code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--color-subtle);
+  font-size: 0.88em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-subtle);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+/* Tableaux d'options (pour / contre) : défilement horizontal sur mobile. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  margin: 0 0 1.5em;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.prose th,
+.prose td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.prose figure {
+  margin: 2em 0;
+}
+.prose figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
