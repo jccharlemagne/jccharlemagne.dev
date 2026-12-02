@@ -102,7 +102,7 @@ public/
     `end` absent = poste actuel. Les expériences sont triées par `start` décroissant.
 - `projects` : `title`, `summary`, `experience` (référence optionnelle vers `experiences` : un projet perso n'en a pas),
   `role`, `period`, `team`, `stack[]`, `order`, `updated?`, `draft`.
-  - `role` et `period` restent propres au projet (ex. projet IdP : début 2026 → nov. 2026, Lead puis CTO).
+  - `role` et `period` restent propres au projet (ex. projet IdP : fin 2025 → nov. 2026, Lead puis CTO).
   - `period` : texte libre, pour l'affichage uniquement (une formulation approximative vaut mieux qu'une date inventée).
   - `team` : texte libre décrivant la composition (ex. « 6 devs, 1 PM, 1 designer »).
   - `order` : croissant, `1` = la plus pertinente ; non unique, égalité départagée par `title`.
@@ -163,6 +163,9 @@ Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochain
   Toute nouvelle couleur passe par une variable et doit garder un contraste WCAG AA (4,5:1 pour le texte).
 - Pas de thème sombre en v1, mais ne pas le bloquer : couleurs en variables CSS.
 - Schémas SVG **inclus en ligne** et dessinés en `currentColor` (pas de couleurs en dur) pour suivre le thème.
+  Un schéma = un fichier dans `src/assets/diagrams/`, inséré avec le composant `Diagram` ; l'étude de cas
+  qui l'utilise est alors un fichier `.mdx` (intégration `@astrojs/mdx`). Les classes du SVG sont préfixées
+  `d-` pour ne pas hériter des styles globaux (`.label`…).
 - Voir aussi `CLAUDE.local.md` (non versionné) pour les références de design.
 
 ## Périmètre de la v1

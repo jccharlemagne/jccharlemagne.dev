@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="idp-title idp-desc">
+  <title id="idp-title">Architecture de l'Identity Provider</title>
+  <desc id="idp-desc">Syment et Door-In font authentifier leurs utilisateurs par l'Identity Provider, qui leur renvoie un JWT signé. Les applications appellent le centre de notifications et le client mail avec ce JWT, que ces services vérifient seuls grâce aux clés publiques de l'Identity Provider.</desc>
+  <defs>
+    <marker id="idp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- ③ Appels aux macro-services avec le JWT -->
+  <path class="d-flow" d="M95 90 V40 H705 V86" marker-end="url(#idp-arrow)"/>
+  <path class="d-flow" d="M95 330 V380 H705 V334" marker-end="url(#idp-arrow)"/>
+  <text class="d-label" x="425" y="34">Authorization: Bearer &lt;JWT&gt;</text>
+  <text class="d-label" x="425" y="396">Authorization: Bearer &lt;JWT&gt;</text>
+
+  <!-- ① ② Authentification et jeton -->
+  <path class="d-flow" d="M180 118 L306 150" marker-end="url(#idp-arrow)"/>
+  <path class="d-flow" d="M310 176 L184 144" marker-end="url(#idp-arrow)"/>
+  <path class="d-flow" d="M180 302 L306 270" marker-end="url(#idp-arrow)"/>
+  <path class="d-flow" d="M310 244 L184 276" marker-end="url(#idp-arrow)"/>
+
+  <!-- ④ Clés publiques, mises en cache par les services -->
+  <path class="d-flow d-keys" d="M490 170 L616 140" marker-end="url(#idp-arrow)"/>
+  <path class="d-flow d-keys" d="M490 250 L616 280" marker-end="url(#idp-arrow)"/>
+  <text class="d-label" x="520" y="214">JWKS</text>
+
+  <!-- Applications -->
+  <rect class="d-box" x="10" y="90" width="170" height="80" rx="6"/>
+  <text class="d-title" x="95" y="124" text-anchor="middle" fill="currentColor">Syment</text>
+  <text class="d-text" x="95" y="146" text-anchor="middle">email + mot de passe</text>
+
+  <rect class="d-box" x="10" y="250" width="170" height="80" rx="6"/>
+  <text class="d-title" x="95" y="284" text-anchor="middle" fill="currentColor">Door-In</text>
+  <text class="d-text" x="95" y="306" text-anchor="middle">code + mot de passe</text>
+
+  <!-- Identity Provider -->
+  <rect class="d-box d-main" x="310" y="110" width="180" height="200" rx="6"/>
+  <text class="d-title" x="400" y="144" text-anchor="middle" fill="currentColor">Identity Provider</text>
+  <text class="d-text" x="400" y="174" text-anchor="middle">OAuth2, JWT signés</text>
+  <text class="d-text" x="400" y="198" text-anchor="middle">1 personne = 1 email</text>
+  <text class="d-text" x="400" y="222" text-anchor="middle">identifiant stable (sub)</text>
+  <text class="d-text" x="400" y="246" text-anchor="middle">grant de délégation</text>
+  <text class="d-text" x="400" y="270" text-anchor="middle">migration à la connexion</text>
+
+  <!-- Macro-services -->
+  <rect class="d-box" x="620" y="90" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="124" text-anchor="middle" fill="currentColor">Notifications</text>
+  <text class="d-text" x="705" y="146" text-anchor="middle">vérifie le JWT seul</text>
+
+  <rect class="d-box" x="620" y="250" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="284" text-anchor="middle" fill="currentColor">Client mail</text>
+  <text class="d-text" x="705" y="306" text-anchor="middle">vérifie le JWT seul</text>
+
+  <!-- Étapes -->
+  <g class="d-step"><circle cx="240" cy="120" r="11"/><text x="240" y="124" text-anchor="middle">1</text></g>
+  <g class="d-step"><circle cx="252" cy="176" r="11"/><text x="252" y="180" text-anchor="middle">2</text></g>
+  <g class="d-step"><circle cx="400" cy="40" r="11"/><text x="400" y="44" text-anchor="middle">3</text></g>
+  <g class="d-step"><circle cx="400" cy="380" r="11"/><text x="400" y="384" text-anchor="middle">3</text></g>
+  <g class="d-step"><circle cx="560" cy="140" r="11"/><text x="560" y="144" text-anchor="middle">4</text></g>
+</svg>

@@ -1,0 +1,165 @@
+---
+title: Identity Provider
+summary: >-
+  Deux logiciels SaaS, deux authentifications, les mêmes utilisateurs : un fournisseur d'identité
+  OAuth2 maison pour donner une identité unique à chacun et débloquer les services partagés.
+experience: syment-lead
+role: Lead Software Engineer, puis CTO
+period: fin 2025 → nov. 2026
+team: 2 personnes, dont moi
+stack:
+  - Symfony
+  - OAuth2
+  - JWT
+  - league/oauth2-server
+order: 1
+draft: false
+---
+
+import Diagram from '../../components/Diagram.astro';
+
+Syment et Door-In, deux logiciels SaaS utilisés par les mêmes gestionnaires de copropriété,
+avaient chacun leur authentification. Pour lancer des services partagés entre les deux, il fallait
+savoir de façon sûre qui les appelait. À deux, nous avons construit un fournisseur d'identité
+OAuth2 en Symfony et migré les comptes au fil des connexions, sans demander à personne de changer
+de mot de passe.
+
+## Contexte
+
+**Un même utilisateur avait deux identités, et nos nouveaux services partagés ne pouvaient pas
+savoir de façon sûre qui les appelait.**
+
+Le groupe IBAIA Investissement édite deux logiciels SaaS pour les professionnels de la
+copropriété. Door-In les accompagne dans la gestion courante des immeubles. Syment leur sert à
+préparer, animer et restituer les assemblées générales. Les mêmes gestionnaires utilisent donc
+les deux.
+
+Chaque logiciel avait sa propre authentification : ses comptes, ses identifiants et ses propres
+jetons de connexion (JWT). Un même gestionnaire avait donc deux comptes, sans lien fiable entre
+eux.
+
+Ce n'était pas gênant tant que les deux logiciels vivaient séparément. Ça l'est devenu quand nous
+avons voulu les faire reposer sur une base commune : des modules métiers réutilisables pour
+assembler n'importe quel produit, et des services partagés par tous, comme un centre de
+notifications ou un client mail.
+
+Un service partagé reçoit des appels venant des deux logiciels. Pour renvoyer la bonne donnée, il
+doit savoir précisément qui l'appelle. Or il recevait deux types de jetons, émis par deux
+systèmes, qui désignaient la même personne sous deux identifiants différents. Le problème
+touchait tous les utilisateurs, même si les premiers cas d'usage concernaient surtout les
+gestionnaires.
+
+## Contraintes
+
+- **Deux personnes sur l'IdP, moi compris, et une équipe qui devait continuer à livrer.** Pas
+  question de s'enfermer dans un projet tunnel : il fallait laisser la place aux nouvelles
+  fonctionnalités et à la correction des bugs.
+- **Une bascule transparente pour les utilisateurs**, sans les forcer à réinitialiser leur mot de
+  passe.
+- **Des identifiants incompatibles.** Sur Syment, on se connectait avec un email et un mot de
+  passe. Sur Door-In, avec un code à 4 chiffres et un mot de passe, ce code n'étant unique qu'au
+  sein d'un syndic : la base de données de Door-In est multi-tenant, un tenant par syndic. Un
+  copropriétaire qui possède deux lots chez deux syndics différents pouvait donc avoir le code
+  `1234` chez le premier et `3456` chez le second, avec la même adresse email. Ni le code ni
+  l'email ne suffisaient à identifier une personne de manière unique.
+
+## Options envisagées
+
+| Option                 | Pour                                                       | Contre                                    |
+| ---------------------- | ---------------------------------------------------------- | ----------------------------------------- |
+| Keycloak               | Standard, complet                                          | Lourd à exploiter, courbe d'apprentissage |
+| Auth0                  | Rien à héberger                                            | Coût par utilisateur                      |
+| IdP maison, en Symfony | Maîtrise totale du code et de l'infrastructure, POC rapide | Plus de travail                           |
+
+Nous avons retenu l'IdP maison : nous gardions la main sur le code comme sur l'infrastructure, et
+un POC pouvait être monté rapidement. Le code est resté agnostique : il suit le standard OAuth2,
+avec la bibliothèque [league/oauth2-server](https://oauth2.thephpleague.com/), si bien que passer
+plus tard à Keycloak ou à Auth0 reste envisageable.
+
+## Décision et architecture
+
+**Un fournisseur d'identité unique : une identité par personne, repérée par son email, et un
+seul type de jeton, que chaque service sait vérifier seul.**
+
+- **Une identité par personne.** L'IdP tient la seule base de comptes : un email, un mot de passe
+  et un identifiant stable, le `sub`, transmis à tous les services. Les comptes Syment et Door-In
+  d'une même personne, quel que soit le syndic, se rattachent à cette identité.
+- **Des jetons standard.** L'IdP implémente OAuth2, signe ses jetons JWT et publie ses clés
+  publiques (JWKS). Il accepte quatre façons d'obtenir un jeton :
+  - le mot de passe, pour la connexion ;
+  - le rafraîchissement, pour prolonger une session ;
+  - les identifiants client, pour les appels entre machines, par exemple un logiciel qui publie
+    une notification ;
+  - la délégation, ajoutée pour nos besoins : une application de confiance obtient un jeton pour
+    un utilisateur qu'elle vient d'authentifier. Quand un administrateur se connecte à la place
+    d'un utilisateur, son identité reste tracée dans le jeton.
+
+  Chaque application cliente n'a droit qu'à certaines de ces méthodes et à certaines permissions
+  (scopes).
+
+- **Des services qui vérifient seuls.** Un macro-service vérifie la signature, l'émetteur et
+  l'expiration du jeton avec les clés publiques de l'IdP, sans l'appeler à chaque requête. Le
+  `sub` lui dit qui appelle, l'audience lui dit depuis quelle application. Un jeton de personne
+  et un jeton de machine ne donnent jamais les mêmes droits.
+
+<Diagram name="identity-provider">
+  <ol>
+    <li>
+      L'utilisateur se connecte à Syment ou à Door-In, qui fait authentifier le
+      compte par l'IdP et, au premier passage, le migre.
+    </li>
+    <li>
+      L'IdP renvoie un JWT signé, dont le <code>sub</code> désigne la personne.
+    </li>
+    <li>L'application appelle un macro-service avec ce jeton.</li>
+    <li>
+      Le macro-service vérifie le jeton avec les clés publiques de l'IdP (JWKS),
+      qu'il garde en cache.
+    </li>
+  </ol>
+</Diagram>
+
+## Mise en œuvre et migration
+
+**Une migration au fil des connexions, sans réinitialisation de mot de passe.**
+
+- **L'écran de connexion ne change pas.** Quand un utilisateur pas encore migré se connecte, le
+  logiciel vérifie son mot de passe comme avant, puis transmet à l'IdP son email et son mot de
+  passe, chiffré. L'IdP crée l'identité avec ce même mot de passe. Aux connexions suivantes,
+  c'est l'IdP qui authentifie.
+- **Syment d'abord, Door-In ensuite.** La migration de Door-In était en cours à mon départ, fin
+  novembre 2026. Côté Door-In, si l'email existe déjà dans l'IdP, migré depuis un autre syndic ou
+  depuis Syment, le compte rejoint l'identité existante. Les comptes sans email, connectés par
+  code seul, ne peuvent pas être migrés : l'IdP repère chaque personne par son email.
+- **Les logiciels restent synchronisés.** Un changement de mot de passe ou d'email dans Syment ou
+  Door-In est répercuté vers l'IdP.
+- **Une bascule progressive des jetons.** Un drapeau, activable utilisateur par utilisateur puis
+  pour tous, fait renvoyer par Syment le jeton de l'IdP à la place de l'ancien.
+
+## Résultats
+
+- **La majorité des comptes Syment actifs étaient migrés** à mon départ, et la migration de
+  Door-In était engagée.
+- **Les macro-services ont pu être lancés.** C'est l'IdP qui a débloqué leur lancement : le centre
+  de notifications et le client mail s'appuyaient déjà sur lui, avec un seul type de jeton à
+  vérifier.
+- **Peu d'incidents pendant la bascule, mais une migration plus difficile à suivre.** Comme elle
+  avançait au fil des connexions, il était moins simple de savoir où elle en était.
+
+## Ce que j'en retiens
+
+### Ce qui a bien marché
+
+- **La migration au fil des connexions.** Personne n'a eu à réinitialiser son mot de passe, et
+  l'écran de connexion n'a pas changé.
+- **La bascule progressive par drapeau.** Activer les jetons de l'IdP utilisateur par
+  utilisateur, puis pour tous, a permis de basculer sans tout jouer d'un coup.
+- **Le standard OAuth2.** Les macro-services vérifient les jetons avec des outils standard, et
+  passer plus tard à Keycloak ou à Auth0 reste possible.
+
+### Ce que je referais différemment
+
+- **Outiller le suivi de la migration dès le départ**, avec un tableau de bord pour savoir à
+  tout moment où elle en est.
+- **Prévoir plus tôt les comptes sans email**, ou permettre un autre mode de connexion que
+  l'email.
