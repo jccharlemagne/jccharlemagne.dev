@@ -9,3 +9,4 @@ Lead de la squad Care (2 développeurs, 1 PM), avec le passage de l'entreprise �
 en squads et à des micro-services Node.js.
 
 - Programme de fidélité
+- Refonte du système d'authentification en micro-service
