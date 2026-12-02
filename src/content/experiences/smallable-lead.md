@@ -10,4 +10,4 @@ l'admin (gestion des commandes et de l'acheminement) et le back-office (catalogu
 achats). Équipe de 3 développeurs fullstack, sur une base Symfony.
 
 - Migration du CRM vers Splio
-- Lancement de la migration du catalogue produit vers Akeneo (PIM)
+- Migration du catalogue produit vers Akeneo (PIM)

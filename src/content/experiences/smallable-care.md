@@ -9,4 +9,3 @@ Lead de la squad Care (2 développeurs, 1 PM), avec le passage de l'entreprise �
 en squads et à des micro-services Node.js.
 
 - Programme de fidélité
-- Poursuite de la migration du catalogue produit vers Akeneo (PIM)
