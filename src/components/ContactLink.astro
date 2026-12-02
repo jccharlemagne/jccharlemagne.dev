@@ -5,17 +5,15 @@ import { fr } from '../i18n/fr';
 interface Props {
   link: (typeof fr.contact)[number];
   /**
-   * `text` : libellé seul ; `icon` : logo seul (libellé lu par les lecteurs d'écran) ;
-   * `both` : logo et libellé. Sans logo défini, le lien reste en texte.
+   * `text` : libellé seul ; `icon` : logo seul, libellé lu par les lecteurs d'écran.
+   * Sans logo défini, le lien reste en texte.
    */
-  display?: 'text' | 'icon' | 'both';
-  /** Affiche une flèche ↗ sur les liens externes. */
-  arrow?: boolean;
+  display?: 'text' | 'icon';
 }
 
-const { link, display = 'text', arrow = false } = Astro.props;
-const icon = display !== 'text' && 'icon' in link ? link.icon : undefined;
-const labelHidden = icon !== undefined && display === 'icon';
+const { link, display = 'text' } = Astro.props;
+const icon = display === 'icon' && 'icon' in link ? link.icon : undefined;
+const labelHidden = icon !== undefined;
 ---
 
 <a
@@ -29,7 +27,6 @@ const labelHidden = icon !== undefined && display === 'icon';
   {icon && <ContactIcon name={icon} />}
   <span class:list={{ 'visually-hidden': labelHidden }}>{link.label}</span>
   {'hint' in link && <span class="visually-hidden">{` (${link.hint})`}</span>}
-  {link.external && arrow && <span aria-hidden="true">↗</span>}
   {link.external && <span class="visually-hidden">{` (${fr.newTab})`}</span>}
 </a>
 

@@ -1,7 +1,6 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactLink from '../components/ContactLink.astro';
 import { fr } from '../i18n/fr';
 import { formatRange } from '../utils/dates';
 import { getProjects } from '../utils/projects';
@@ -100,17 +99,6 @@ const earlier = experiences.slice(FEATURED_COUNT);
       </>
     )}
   </section>
-
-  <section class="wrap contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">{fr.about.contactTitle}</h2>
-    <ul>
-      {fr.contact.map((link) => (
-        <li>
-          <ContactLink link={link} display="both" arrow />
-        </li>
-      ))}
-    </ul>
-  </section>
 </BaseLayout>
 
 <style>
@@ -136,27 +124,6 @@ const earlier = experiences.slice(FEATURED_COUNT);
   .intro {
     padding-top: clamp(2.5rem, 6vw, 4rem);
   }
-  .contact {
-    padding-top: clamp(2.5rem, 6vw, 4rem);
-  }
-  .contact h2 {
-    margin: 0 0 1rem;
-    font-size: 1.6rem;
-  }
-  .contact ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    margin: 0;
-    padding: 1rem 0 0;
-    border-top: 3px solid var(--color-accent);
-    list-style: none;
-  }
-  .contact :global(a) {
-    font-weight: 600;
-    text-decoration: none;
-  }
-
   .career {
     padding-top: clamp(2.5rem, 6vw, 4rem);
   }

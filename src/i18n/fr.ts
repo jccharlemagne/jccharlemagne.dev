@@ -38,7 +38,6 @@ export const fr = {
     careerTitle: 'Parcours',
     earlierTitle: 'Auparavant',
     relatedProjects: 'Études de cas',
-    contactTitle: 'Contact',
     present: "aujourd'hui",
   },
   cv: {
