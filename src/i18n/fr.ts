@@ -42,6 +42,8 @@ export const fr = {
     present: "aujourd'hui",
   },
   cv: {
+    // Nom du lien vers le site, annoncé à la place de l'icône.
+    site: 'Portfolio',
     profile: 'Profil',
     experience: 'Expérience',
     caseStudy: 'Étude de cas',
@@ -59,11 +61,13 @@ export const fr = {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/jean-cliford-charlemagne-0081a013/',
       external: true,
+      icon: 'linkedin',
     },
     {
       label: 'GitHub',
       href: 'https://github.com/jccharlemagne',
       external: true,
+      icon: 'github',
     },
     { label: 'CV (PDF)', href: '/cv-jccharlemagne.pdf', external: false },
   ],
