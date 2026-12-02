@@ -14,14 +14,15 @@ const experiences = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  // .mdx pour les études de cas qui incluent un schéma (composant Diagram).
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
     // Absent pour un projet perso.
     experience: reference('experiences').optional(),
     role: z.string(),
-    // Texte libre, pour l'affichage uniquement (ex. « début 2026 → nov. 2026 »).
+    // Texte libre, pour l'affichage uniquement (ex. « fin 2025 → nov. 2026 »).
     period: z.string(),
     // Texte libre décrivant la composition (ex. « 6 devs, 1 PM, 1 designer »).
     team: z.string(),
