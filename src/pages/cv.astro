@@ -121,15 +121,26 @@ const links: { label: string; href: string; icon: IconName }[] = [
         ))}
       </section>
 
+      <section class="skills">
+        <h2>{fr.cv.skills}</h2>
+        <dl>
+          {skills.map(({ group, items }) => (
+            <div>
+              <dt>{group}</dt>
+              <dd>
+                {items.map((item, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <span class="skill">{item}</span>
+                  </>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section class="extras">
-        <div>
-          <h2>{fr.cv.skills}</h2>
-          <ul class="tags">
-            {skills.map((skill) => (
-              <li>{skill}</li>
-            ))}
-          </ul>
-        </div>
         <div>
           <h2>{fr.cv.education}</h2>
           <ul class="plain">
@@ -312,26 +323,37 @@ const links: { label: string; href: string; icon: IconName }[] = [
     letter-spacing: 0.06em;
     color: var(--color-accent-strong);
   }
-  .extras {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    gap: 6mm;
+  /* Une ligne par thème, alignée sur la colonne des dates de l'expérience. */
+  .skills {
     break-inside: avoid;
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
+  .skills dl {
     margin: 0;
-    padding: 0;
-    list-style: none;
   }
-  .tags li {
-    padding: 0.05rem 0.4rem;
-    border: 1px solid var(--color-line);
-    border-radius: 3px;
+  .skills dl > div {
+    display: grid;
+    grid-template-columns: 38mm 1fr;
+    gap: 0 5mm;
+    padding: 0.2rem 0;
+  }
+  .skills dt {
+    padding-top: 0.1rem;
     font-family: var(--font-mono);
-    font-size: 7.5pt;
+    font-size: 8pt;
+    color: var(--color-muted);
+  }
+  .skills dd {
+    margin: 0;
+  }
+  /* Une compétence ne se coupe jamais en fin de ligne (« GitHub Actions »). */
+  .skill {
+    white-space: nowrap;
+  }
+  .extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    break-inside: avoid;
   }
   .plain {
     margin: 0;

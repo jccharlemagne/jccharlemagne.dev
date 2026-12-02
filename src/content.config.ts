@@ -53,7 +53,10 @@ const pages = defineCollection({
     summary: z.string(),
     // Champs propres au CV (pages/cv.md).
     location: z.string().optional(),
-    skills: z.array(z.string()).optional(),
+    // Compétences regroupées par thème (ex. « Architecture », « Cloud et DevOps »).
+    skills: z
+      .array(z.object({ group: z.string(), items: z.array(z.string()) }))
+      .optional(),
     education: z
       .array(
         z.object({

@@ -2,13 +2,33 @@
 title: CV
 summary: CV de Jean-Cliford CHARLEMAGNE, lead engineer et architecte logiciel, CTO en 2026.
 skills:
-  - Architecture logicielle
-  - Symfony / PHP
-  - Domain-Driven Design
-  - CQRS
-  - Architecture hexagonale
-  - TDD
-  - OAuth2
+  - group: Architecture
+    items:
+      - Architecture logicielle
+      - Domain-Driven Design
+      - CQRS
+      - Architecture hexagonale
+      - Architecture événementielle
+  - group: Back-end
+    items: [PHP 8, Symfony, API Platform, Doctrine]
+  - group: Sécurité
+    items: [OAuth2, JWT et JWKS, Chiffrement (Halite)]
+  - group: Qualité
+    items: [TDD, PHPUnit, Behat, Psalm, PHP-CS-Fixer, Conventional Commits]
+  - group: Cloud et DevOps
+    items:
+      - AWS (S3, SQS, CloudFront, ECR, Lambda)
+      - Terraform
+      - Docker
+      - FrankenPHP
+      - GitHub Actions
+      - Sentry
+  - group: Données
+    items: [MySQL, PostgreSQL, Elasticsearch, Redis]
+  - group: Front
+    items: [React, TypeScript]
+  - group: IA
+    items: [Serveur MCP, API Claude]
 education:
   - degree: Bac +5, Informatique
     school: ETNA
