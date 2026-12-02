@@ -15,7 +15,7 @@ const experiences = (await getCollection('experiences')).sort(
 const projects = await getProjects();
 
 // Les postes les plus récents sont détaillés, les plus anciens tiennent sur une ligne.
-const FEATURED_COUNT = 3;
+const FEATURED_COUNT = 4;
 const featured = await Promise.all(
   experiences.slice(0, FEATURED_COUNT).map(async (experience) => ({
     experience,

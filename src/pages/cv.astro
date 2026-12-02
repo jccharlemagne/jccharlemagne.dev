@@ -14,9 +14,9 @@ const { Content: Profile } = await render(page);
 const { location, skills = [], education = [], languages = [] } = page.data;
 
 const projects = (await getProjects()).filter(({ data }) => !data.draft);
-// Les postes les plus récents sont détaillés (SYMENT, CTO puis Lead, et Smallable) ; les plus
+// Les postes les plus récents sont détaillés (SYMENT et Smallable) ; les plus
 // anciens tiennent sur une ligne, comme « Auparavant » sur la page about.
-const DETAILED_COUNT = 3;
+const DETAILED_COUNT = 4;
 const experiences = await Promise.all(
   (await getCollection('experiences'))
     .sort((a, b) => b.data.start.getTime() - a.data.start.getTime())
