@@ -14,11 +14,15 @@ const { Content: Profile } = await render(page);
 const { location, skills = [], education = [], languages = [] } = page.data;
 
 const projects = (await getProjects()).filter(({ data }) => !data.draft);
+// Les postes les plus récents sont détaillés (aujourd'hui : SYMENT, CTO puis Lead) ; les plus
+// anciens tiennent sur une ligne, comme « Auparavant » sur la page about.
+const DETAILED_COUNT = 2;
 const experiences = await Promise.all(
   (await getCollection('experiences'))
     .sort((a, b) => b.data.start.getTime() - a.data.start.getTime())
-    .map(async (experience) => ({
+    .map(async (experience, index) => ({
       experience,
+      detailed: index < DETAILED_COUNT,
       Body: (await render(experience)).Content,
       projects: projects.filter((p) => p.data.experience?.id === experience.id),
     })),
@@ -88,8 +92,8 @@ const links: { label: string; href: string; icon: IconName }[] = [
 
       <section>
         <h2>{fr.cv.experience}</h2>
-        {experiences.map(({ experience, Body, projects }) => (
-          <div class="job">
+        {experiences.map(({ experience, detailed, Body, projects }) => (
+          <div class:list={['job', { compact: !detailed }]}>
             <p class="dates">
               {formatRange(
                 experience.data.start,
@@ -102,9 +106,11 @@ const links: { label: string; href: string; icon: IconName }[] = [
                 {experience.data.role}
                 <span class="company"> · {experience.data.company}</span>
               </h3>
-              <div class="body">
-                <Body />
-              </div>
+              {detailed && (
+                <div class="body">
+                  <Body />
+                </div>
+              )}
               {projects.map((project) => {
                 const url = new URL(`/projects/${project.id}/`, site);
                 return (
@@ -282,6 +288,9 @@ const links: { label: string; href: string; icon: IconName }[] = [
     padding: 0.55rem 0;
     break-inside: avoid;
   }
+  .job.compact {
+    padding: 0.3rem 0;
+  }
   .job + .job {
     border-top: 1px solid var(--color-line);
   }
@@ -321,8 +330,8 @@ const links: { label: string; href: string; icon: IconName }[] = [
     color: var(--color-accent-strong);
   }
   /* Une carte par thème, sur deux colonnes, dans l'esprit des cartes ADR de l'accueil. */
-  .skills {
-    break-inside: avoid;
+  .skills h2 {
+    break-after: avoid;
   }
   .cards {
     display: grid;
@@ -330,6 +339,7 @@ const links: { label: string; href: string; icon: IconName }[] = [
     gap: 2.5mm;
   }
   .card {
+    break-inside: avoid;
     padding: 2mm 3mm 2.5mm;
     border: 1px solid var(--color-line);
     border-top: 2.5px solid var(--color-accent);
