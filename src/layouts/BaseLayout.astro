@@ -41,6 +41,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <footer class="site-footer wrap">
       <span>© {fr.site.name}</span>
+      <span class="links">
+        {fr.contact.map((link) => (
+          <a href={link.href} target="_blank" rel="me noopener noreferrer">
+            {link.label}
+            <span class="visually-hidden">{` (${fr.newTab})`}</span>
+          </a>
+        ))}
+      </span>
     </footer>
   </body>
 </html>
@@ -55,6 +63,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         0 0 / 22px 22px,
       var(--color-band);
     color: var(--color-band-text);
+  }
+  .site-footer .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .site-footer a {
+    color: var(--color-text);
   }
   .site-footer {
     display: flex;

@@ -2,7 +2,11 @@
 import { fr } from '../i18n/fr';
 
 // Seules les pages qui existent déjà apparaissent ; on en ajoute une à chaque nouvelle page.
-const links = [{ href: '/#etudes-de-cas', label: fr.nav.projects }];
+const links = [
+  { href: '/#etudes-de-cas', label: fr.nav.projects },
+  { href: '/about/', label: fr.nav.about },
+];
+const current = Astro.url.pathname;
 ---
 
 <header class="site-header wrap">
@@ -14,7 +18,12 @@ const links = [{ href: '/#etudes-de-cas', label: fr.nav.projects }];
   </a>
   <nav aria-label={fr.nav.label}>
     {links.map((link) => (
-      <a href={link.href}>{link.label}</a>
+      <a
+        href={link.href}
+        aria-current={link.href === current ? 'page' : undefined}
+      >
+        {link.label}
+      </a>
     ))}
   </nav>
 </header>
@@ -46,6 +55,12 @@ const links = [{ href: '/#etudes-de-cas', label: fr.nav.projects }];
   nav a {
     color: var(--color-band-muted);
     text-decoration: none;
+  }
+  nav a[aria-current='page'] {
+    color: var(--color-band-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-highlight);
+    text-underline-offset: 0.3em;
   }
   .brand:hover,
   nav a:hover {

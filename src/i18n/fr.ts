@@ -1,7 +1,7 @@
 export const fr = {
   site: {
     name: 'Jean-Cliford CHARLEMAGNE',
-    tagline: 'CTO hands-on / Head of Engineering',
+    tagline: 'Lead engineer et architecte logiciel, CTO en 2026',
     // Affiché dans l'en-tête, façon chemin de terminal.
     brand: 'jccharlemagne',
   },
@@ -31,6 +31,22 @@ export const fr = {
     published: 'Publié',
     read: 'Lire',
   },
+  about: {
+    careerTitle: 'Parcours',
+    earlierTitle: 'Auparavant',
+    relatedProjects: 'Études de cas',
+    contactTitle: 'Contact',
+    present: "aujourd'hui",
+  },
+  // Annoncé aux lecteurs d'écran sur les liens externes, qui s'ouvrent dans un nouvel onglet.
+  newTab: 'nouvel onglet',
+  // Liens publics. On en ajoute un dès qu'on a l'URL réelle (email, GitHub, CV…).
+  contact: [
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/jean-cliford-charlemagne-0081a013/',
+    },
+  ],
   facts: {
     role: 'Rôle',
     period: 'Période',

@@ -1,6 +1,6 @@
 # jccharlemagne.dev
 
-Portfolio technique de Jean-Cliford CHARLEMAGNE, CTO hands-on / Head of Engineering.
+Portfolio technique de Jean-Cliford CHARLEMAGNE, lead engineer et architecte logiciel, CTO en 2026.
 
 Site statique construit avec [Astro](https://astro.build), sans JavaScript côté client, déployé sur Vercel.
 Les études de cas et les notes sont des fichiers Markdown dans `src/content/`.
