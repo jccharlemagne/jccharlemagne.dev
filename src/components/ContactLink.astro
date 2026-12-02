@@ -28,6 +28,7 @@ const labelHidden = icon !== undefined && display === 'icon';
 >
   {icon && <ContactIcon name={icon} />}
   <span class:list={{ 'visually-hidden': labelHidden }}>{link.label}</span>
+  {'hint' in link && <span class="visually-hidden">{` (${link.hint})`}</span>}
   {link.external && arrow && <span aria-hidden="true">↗</span>}
   {link.external && <span class="visually-hidden">{` (${fr.newTab})`}</span>}
 </a>

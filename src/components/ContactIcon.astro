@@ -1,7 +1,8 @@
 ---
 // Logos des liens de contact, dessinés en currentColor. LinkedIn et GitHub : tracés Simple Icons
-// (CC0) ; site : l'invite de terminal du favicon ; email : une enveloppe dans le même style.
-export type IconName = 'site' | 'email' | 'linkedin' | 'github';
+// (CC0) ; site : l'invite de terminal du favicon ; email et CV : une enveloppe et un document dans le
+// même style.
+export type IconName = 'site' | 'email' | 'linkedin' | 'github' | 'cv';
 
 interface Props {
   name: IconName;
@@ -40,6 +41,18 @@ const { name } = Astro.props;
     >
       <rect x="1.1" y="3.6" width="21.8" height="16.8" rx="3" />
       <path d="M2.5 6l9.5 7 9.5-7" />
+    </g>
+  )}
+  {name === 'cv' && (
+    <g
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M14 1.5H6a2.5 2.5 0 0 0-2.5 2.5v16A2.5 2.5 0 0 0 6 22.5h12a2.5 2.5 0 0 0 2.5-2.5V8z" />
+      <path d="M14 1.5V8h6.5M12 11v7M8.8 15l3.2 3.2 3.2-3.2" />
     </g>
   )}
   {name === 'site' && (

@@ -33,7 +33,7 @@ const display = (href: string) =>
 const links: { label: string; href: string; icon: IconName }[] = [
   { label: fr.cv.site, href: site.href, icon: 'site' },
   ...fr.contact.flatMap((link) =>
-    'icon' in link
+    'icon' in link && link.icon !== 'cv'
       ? [{ label: link.label, href: link.href, icon: link.icon }]
       : [],
   ),

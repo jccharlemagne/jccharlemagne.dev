@@ -77,7 +77,14 @@ export const fr = {
       external: true,
       icon: 'github',
     },
-    { label: 'CV (PDF)', href: '/cv-jccharlemagne.pdf', external: false },
+    {
+      label: 'CV',
+      href: '/cv-jccharlemagne.pdf',
+      external: false,
+      icon: 'cv',
+      // Précisé aux lecteurs d'écran : le lien ouvre un PDF.
+      hint: 'PDF',
+    },
   ],
   facts: {
     role: 'Rôle',
