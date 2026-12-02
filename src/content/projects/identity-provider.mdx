@@ -121,9 +121,10 @@ seul type de jeton, que chaque service sait vérifier seul.**
   logiciel vérifie son mot de passe comme avant, puis transmet à l'IdP son email et son mot de
   passe, chiffré. L'IdP crée l'identité avec ce même mot de passe. Aux connexions suivantes,
   c'est l'IdP qui authentifie.
-- **Syment d'abord, Door-In ensuite.** Côté Door-In, si l'email existe déjà dans l'IdP, migré
-  depuis un autre syndic ou depuis Syment, le compte rejoint l'identité existante. Les comptes
-  sans email, connectés par code seul, ne peuvent pas être migrés. À préciser.
+- **Syment d'abord, Door-In ensuite.** La migration de Door-In était en cours à mon départ, fin
+  novembre 2026. Côté Door-In, si l'email existe déjà dans l'IdP, migré depuis un autre syndic ou
+  depuis Syment, le compte rejoint l'identité existante. Les comptes sans email, connectés par
+  code seul, ne peuvent pas être migrés : l'IdP repère chaque personne par son email.
 - **Les logiciels restent synchronisés.** Un changement de mot de passe ou d'email dans Syment ou
   Door-In est répercuté vers l'IdP.
 - **Une bascule progressive des jetons.** Un drapeau, activable utilisateur par utilisateur puis
