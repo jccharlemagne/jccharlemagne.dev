@@ -181,10 +181,24 @@ const links: { label: string; href: string; icon: IconName }[] = [
     font-size: 10pt;
     line-height: 1.5;
   }
+  /* Nom et titre à gauche, logos en haut à droite. */
   .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 8mm;
     padding: 11mm 15mm 9mm;
     background: var(--color-band);
     color: var(--color-band-text);
+  }
+  .head h1,
+  .head .tagline {
+    grid-column: 1;
+  }
+  .head .links {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 0.35rem;
   }
   h1 {
     margin: 0;
@@ -194,7 +208,7 @@ const links: { label: string; href: string; icon: IconName }[] = [
     color: #ffffff;
   }
   .tagline {
-    margin: 0.35rem 0 0.9rem;
+    margin: 0.35rem 0 0;
     font-size: 12pt;
   }
   .links {

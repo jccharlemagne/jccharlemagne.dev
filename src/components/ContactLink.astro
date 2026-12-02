@@ -1,21 +1,41 @@
 ---
+import ContactIcon from './ContactIcon.astro';
 import { fr } from '../i18n/fr';
 
 interface Props {
   link: (typeof fr.contact)[number];
+  /**
+   * `text` : libellé seul ; `icon` : logo seul (libellé lu par les lecteurs d'écran) ;
+   * `both` : logo et libellé. Sans logo défini, le lien reste en texte.
+   */
+  display?: 'text' | 'icon' | 'both';
   /** Affiche une flèche ↗ sur les liens externes. */
   arrow?: boolean;
 }
 
-const { link, arrow = false } = Astro.props;
+const { link, display = 'text', arrow = false } = Astro.props;
+const icon = display !== 'text' && 'icon' in link ? link.icon : undefined;
+const labelHidden = icon !== undefined && display === 'icon';
 ---
 
-{link.external ? (
-  <a href={link.href} target="_blank" rel="me noopener noreferrer">
-    {link.label}
-    {arrow && <span aria-hidden="true"> ↗</span>}
-    <span class="visually-hidden">{` (${fr.newTab})`}</span>
-  </a>
-) : (
-  <a href={link.href}>{link.label}</a>
-)}
+<a
+  class="contact-link"
+  href={link.href}
+  {...(link.external
+    ? { target: '_blank', rel: 'me noopener noreferrer' }
+    : {})}
+  title={labelHidden ? link.label : undefined}
+>
+  {icon && <ContactIcon name={icon} />}
+  <span class:list={{ 'visually-hidden': labelHidden }}>{link.label}</span>
+  {link.external && arrow && <span aria-hidden="true">↗</span>}
+  {link.external && <span class="visually-hidden">{` (${fr.newTab})`}</span>}
+</a>
+
+<style>
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+</style>

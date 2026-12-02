@@ -55,7 +55,7 @@ const ogImage = new URL('/og-default.png', Astro.site);
       <span>© {fr.site.name}</span>
       <span class="links">
         {fr.contact.map((link) => (
-          <ContactLink link={link} />
+          <ContactLink link={link} display="icon" />
         ))}
       </span>
     </footer>
@@ -76,10 +76,18 @@ const ogImage = new URL('/og-default.png', Astro.site);
   .site-footer .links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.25rem 1.25rem;
   }
   .site-footer :global(a) {
     color: var(--color-text);
+  }
+  .site-footer :global(a:hover) {
+    color: var(--color-accent);
+  }
+  .site-footer :global(.contact-icon) {
+    width: 1.25rem;
+    height: 1.25rem;
   }
   .site-footer {
     display: flex;
