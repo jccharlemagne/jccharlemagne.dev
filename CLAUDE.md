@@ -86,7 +86,7 @@ src/
 │   └── projects.ts       # Liste triée des études de cas, identifiants ADR
 ├── content.config.ts
 ├── layouts/              # BaseLayout, ProjectLayout (les notes utilisent BaseLayout)
-├── components/           # SiteHeader, ProjectCard, ProjectFacts, NoteHeader, Diagram…
+├── components/           # SiteHeader, ProjectCard, ProjectFacts, Outline, Diagram…
 └── pages/
     ├── index.astro               # Accroche, chiffres clés, études de cas, méthode, parcours récent, contact
     ├── projects/[slug].astro
@@ -130,7 +130,8 @@ scripts/
 
 ## Format d'une étude de cas
 
-Inspiré des ADR, pas d'une étude de cas produit :
+Inspiré des ADR, pas d'une étude de cas produit. Une section s'ouvre de préférence par une phrase
+en gras : le sommaire « En bref » (composant `Outline`) la reprend sous le titre de la section.
 
 1. Chapeau + fiche (rôle, période, équipe, stack)
 2. Contexte
