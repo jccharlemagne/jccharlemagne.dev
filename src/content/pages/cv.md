@@ -29,7 +29,7 @@ skills:
   - group: Front
     items: [React, TypeScript]
   - group: IA
-    items: [Serveur MCP, API Claude]
+    items: [API Claude]
 education:
   - degree: Bac +5, Informatique
     school: ETNA
