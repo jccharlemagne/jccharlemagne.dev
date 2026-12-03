@@ -28,7 +28,7 @@ export const fr = {
     // Chiffres clés : uniquement des faits du parcours.
     figures: [
       { value: '2006', label: 'Développeur depuis' },
-      { value: '7 ans ½', label: 'Lead Software Engineer' },
+      { value: '7 ans', label: 'Lead Software Engineer' },
       { value: '3', label: 'Plateformes SaaS dirigées comme CTO' },
     ],
     projectsLabel: '// études de cas',
