@@ -1,8 +1,9 @@
 ---
 title: Ma façon de travailler
 summary: >-
-  Partir du métier, décider en équipe, livrer par itérations, faire de la qualité une habitude et
-  faire grandir l'équipe : comment je dirige une équipe tech.
+  Partir du métier, éclairer les décisions de la direction, décider en équipe, livrer par
+  itérations, faire de la qualité une habitude et faire grandir l'équipe : comment je dirige une
+  équipe tech.
 ---
 
 ## Partir du métier
@@ -12,13 +13,30 @@ summary: >-
 Avant de lire une demande produit, je cherche à comprendre le problème métier qu'elle doit
 résoudre. C'est ce qui permet de la challenger : proposer plus simple, ou découvrir que le vrai
 besoin est ailleurs. Je travaille donc au plus près du produit. Une coordination totale entre
-produit et tech est pour moi la condition pour proposer le meilleur produit.
+produit et tech est pour moi la condition pour proposer le meilleur produit. C'est vrai aussi
+avec les autres équipes, quand un sujet les concerne : le métier d'abord, le produit ensuite.
+
+## Éclairer les décisions de la direction
+
+**Je ne dis pas non d'emblée : j'éclaire la décision, la direction arbitre.**
+
+Je participe aux réunions de priorisation. Je ne sais pas mieux qu'un dirigeant quel enjeu
+business compte le plus. Face à une demande, j'écoute, je conseille et je donne une visibilité
+claire sur ce que coûte sa mise en place, en temps humain comme en outils, pour discuter d'un
+retour sur investissement réaliste. Les priorités s'orientent ensuite selon les objectifs
+business.
 
 Quand produit et tech partagent le même langage métier, un choix technique s'explique par ses
 conséquences : ce qu'il coûte, ce qu'il risque, ce qu'il débloque. Pour
 l'[Identity Provider](/projects/identity-provider/), nous avons écarté Auth0 pour son coût par
 utilisateur, et l'IdP s'est justifié par ce qu'il débloquait : les services partagés entre nos
 logiciels.
+
+Je rends aussi des comptes sur ce que coûte la tech : j'ai monté un outil de pilotage des coûts
+AWS, ventilés par application, et j'envoyais chaque mois un reporting à la direction.
+
+La transparence vaut pour les retards : je les explique par leur contexte et je propose une
+solution, un rétro-planning ou une itération allégée. Quand on itère petit, on peut alerter tôt.
 
 ## Décider ensemble, trancher quand il le faut
 
