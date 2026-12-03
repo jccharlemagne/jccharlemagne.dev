@@ -76,6 +76,10 @@ J'ai amené le TDD par l'exemple : des scénarios Behat sur le code métier, cou
 les services critiques. Je ne vise pas 100 % de couverture : un test doit protéger un comportement
 qui compte.
 
+Quand la production tombe, j'interviens et je réunis une équipe à la mesure du problème : parfois,
+deux personnes suffisent. L'une corrige et livre le correctif. Vient ensuite le post-mortem, pour
+comprendre ce qui s'est passé, et une communication claire sur l'incident.
+
 ## Faire grandir l'équipe
 
 **Recruter une façon de réfléchir, transmettre en codant ensemble.**
