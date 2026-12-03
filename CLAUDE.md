@@ -81,12 +81,14 @@ src/
 ├── styles/
 │   └── global.css        # Variables CSS (couleurs, typo, espacements) et styles de base
 ├── utils/
-│   └── dates.ts          # Formatage des dates (mois + année, en UTC)
+│   ├── dates.ts          # Formatage des dates (mois + année, en UTC)
+│   ├── outline.ts        # Sommaire d'une page : titres de niveau 2 + phrase en gras qui les suit
+│   └── projects.ts       # Liste triée des études de cas, identifiants ADR
 ├── content.config.ts
 ├── layouts/              # BaseLayout, ProjectLayout (les notes utilisent BaseLayout)
 ├── components/           # SiteHeader, ProjectCard, ProjectFacts, NoteHeader, Diagram…
 └── pages/
-    ├── index.astro               # Pitch + études de cas
+    ├── index.astro               # Accroche, chiffres clés, études de cas, méthode, parcours récent, contact
     ├── projects/[slug].astro
     ├── notes/index.astro
     ├── notes/[slug].astro
@@ -170,7 +172,9 @@ Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochain
   - **bandeau sombre** en haut de chaque page (en-tête, et accroche sur l'accueil), le reste sur fond blanc ;
   - **IBM Plex Sans** pour le texte et les titres, **IBM Plex Mono** réservé aux étiquettes
     (navigation, identifiants ADR, statuts, libellés de fiche) ; polices auto-hébergées via Fontsource ;
-  - études de cas présentées comme des cartes ADR (`ADR-001`, statut, rôle, période).
+  - études de cas présentées comme des cartes ADR (`ADR-001`, statut, rôle, période) ;
+  - sur l'accueil, une étiquette façon commentaire de code (`// études de cas`) au-dessus de chaque
+    titre de section ; les chiffres clés ne reprennent que des faits du parcours.
 - Palette **Bleu nuit + cyan**, définie uniquement dans `src/styles/global.css` (variables `--color-*`) :
   bandeau `#0a1a33`, cyan `#5cd3ff` sur le bandeau, bleu `#1769d1` / `#0f52a8` sur fond clair.
   Toute nouvelle couleur passe par une variable et doit garder un contraste WCAG AA (4,5:1 pour le texte).

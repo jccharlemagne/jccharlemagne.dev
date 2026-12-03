@@ -1,38 +1,80 @@
 ---
+import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ContactLink from '../components/ContactLink.astro';
 import { fr } from '../i18n/fr';
+import { formatRange } from '../utils/dates';
+import { getOutline } from '../utils/outline';
 import { getProjects } from '../utils/projects';
 
 const projects = await getProjects();
 const featured = projects[0];
+
+// « Ma façon de travailler » résumée : les sections et leurs phrases clés.
+const howIWork = await getEntry('pages', 'how-i-work');
+if (!howIWork)
+  throw new Error('src/content/pages/how-i-work.md est introuvable.');
+const outline = getOutline(howIWork.body, (await render(howIWork)).headings);
+
+// Les postes les plus récents ; le parcours complet est sur la page about.
+const CAREER_COUNT = 3;
+const career = (await getCollection('experiences'))
+  .sort((a, b) => b.data.start.getTime() - a.data.start.getTime())
+  .slice(0, CAREER_COUNT);
+
+const [email, ...otherContacts] = fr.contact;
+const cv = fr.contact.find((link) => 'icon' in link && link.icon === 'cv');
 ---
 
 <BaseLayout description={`${fr.site.name} — ${fr.site.tagline}`}>
   <section class="hero wrap" slot="hero">
-    <p class="role">
-      <span class="dot" aria-hidden="true"></span>
-      {fr.site.tagline}
-    </p>
-    <h1>{fr.site.name}</h1>
-    {featured && (
-      <a class="cta" href={`/projects/${featured.id}/`}>
-        {fr.home.readProject} {featured.data.title}
-        <span aria-hidden="true">→</span>
-      </a>
-    )}
-    <dl class="facts">
-      {fr.home.facts.map((fact) => (
+    <div class="identity">
+      <p class="who">
+        <strong>{fr.site.name}</strong>
+        <span>{fr.site.tagline}</span>
+      </p>
+      <p class="available">
+        <span class="dot" aria-hidden="true"></span>
+        {fr.home.available}
+      </p>
+    </div>
+
+    <h1>
+      {fr.home.headline.before}
+      <em>{fr.home.headline.accent}</em>
+      {fr.home.headline.after}
+    </h1>
+    <p class="lede">{fr.home.lede}</p>
+
+    <div class="actions">
+      {featured && (
+        <a class="button primary" href={`/projects/${featured.id}/`}>
+          {fr.home.readProject} {featured.data.title}
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
+      {cv && (
+        <a class="button secondary" href={cv.href}>
+          {fr.home.cv}
+          <span aria-hidden="true">↓</span>
+        </a>
+      )}
+    </div>
+
+    <dl class="figures">
+      {fr.home.figures.map((figure) => (
         <div>
-          <dt class="label">{fact.label}</dt>
-          <dd>{fact.value}</dd>
+          <dt>{figure.label}</dt>
+          <dd>{figure.value}</dd>
         </div>
       ))}
     </dl>
   </section>
 
-  <section class="cases wrap" id="etudes-de-cas">
-    <h2>
+  <section class="block wrap" id="etudes-de-cas">
+    <p class="kicker">{fr.home.projectsLabel}</p>
+    <h2 class="split">
       <span>{fr.home.projectsTitle}</span>
       <span class="hint">{fr.home.projectsHint}</span>
     </h2>
@@ -46,91 +88,226 @@ const featured = projects[0];
       <p class="empty">{fr.home.projectsEmpty}</p>
     )}
   </section>
+
+  <section class="block wrap" aria-labelledby="how-i-work-title">
+    <p class="kicker">{fr.home.howIWorkLabel}</p>
+    <h2 id="how-i-work-title">{howIWork.data.title}</h2>
+    <ol class="principles">
+      {outline.map(({ slug, text, takeaway }) => (
+        <li>
+          <a href={`/how-i-work/#${slug}`}>
+            <span class="principle-title">{text}</span>
+            {takeaway && <span class="takeaway">{takeaway}</span>}
+          </a>
+        </li>
+      ))}
+    </ol>
+    <a class="more" href="/how-i-work/">
+      {fr.home.howIWorkMore} <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="block wrap" aria-labelledby="career-title">
+    <p class="kicker">{fr.home.careerLabel}</p>
+    <h2 id="career-title">{fr.home.careerTitle}</h2>
+    <ul class="career">
+      {career.map((experience) => (
+        <li>
+          <span class="dates">
+            {formatRange(
+              experience.data.start,
+              experience.data.end,
+              fr.about.present,
+            )}
+          </span>
+          <span>
+            <strong>{experience.data.role}</strong>
+            <span class="company"> · {experience.data.company}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <a class="more" href="/about/">
+      {fr.home.careerMore} <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="block wrap" aria-labelledby="contact-title">
+    <div class="contact">
+      <p class="kicker">{fr.home.contactLabel}</p>
+      <h2 id="contact-title">{fr.home.contactTitle}</h2>
+      <a class="button primary" href={email.href}>
+        {email.label}
+      </a>
+      <ul class="contact-links">
+        {otherContacts.map((link) => (
+          <li>
+            <ContactLink link={link} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  /* Accroche */
   .hero {
-    padding-top: clamp(3rem, 8vw, 5.5rem);
+    padding-top: clamp(2.5rem, 7vw, 4.5rem);
     padding-bottom: clamp(3rem, 7vw, 4.5rem);
   }
-  .role {
+  .identity {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .who {
+    display: grid;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--color-band-muted);
+  }
+  .who strong {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-band-text);
+  }
+  .available {
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.6rem;
-    margin: 0 0 1.25rem;
+    margin: 0;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--color-band-line);
+    border-radius: 999px;
     font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--color-highlight);
+    font-size: 0.8rem;
+    color: var(--color-band-text);
   }
   .dot {
     flex: none;
-    /* Centrée sur la première ligne quand le titre passe sur deux lignes. */
-    margin-top: 0.45em;
-    width: 0.55rem;
-    height: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background: var(--color-highlight);
     box-shadow: 0 0 0 4px
       color-mix(in srgb, var(--color-highlight) 20%, transparent);
   }
   h1 {
-    margin: 0 0 2rem;
-    font-size: clamp(2.3rem, 6.5vw, 3.75rem);
+    max-width: 18em;
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.2rem, 6.5vw, 4rem);
     line-height: 1.05;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     color: #ffffff;
   }
-  .cta {
+  h1 em {
+    font-style: normal;
+    color: var(--color-highlight);
+  }
+  .lede {
+    max-width: 38rem;
+    margin: 0 0 2rem;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--color-band-text);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .button {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
     padding: 0.8rem 1.15rem;
     border-radius: 4px;
-    background: var(--color-highlight);
-    color: var(--color-band);
     font-weight: 600;
     text-decoration: none;
     transition:
       transform 0.15s,
-      background 0.15s;
+      background 0.15s,
+      border-color 0.15s;
   }
-  .cta:hover {
-    background: var(--color-highlight-hover);
-    color: var(--color-band);
+  .button:hover {
     transform: translateY(-1px);
   }
-  .cta:focus-visible {
+  .button.primary {
+    background: var(--color-highlight);
+    color: var(--color-band);
+  }
+  .button.primary:hover {
+    background: var(--color-highlight-hover);
+    color: var(--color-band);
+  }
+  .button.secondary {
+    border: 1px solid var(--color-band-line);
+    color: var(--color-band-text);
+  }
+  .button.secondary:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-highlight);
+  }
+  .button:focus-visible {
     outline-color: var(--color-highlight);
   }
-  .facts {
+  /* Chiffres clés : la valeur en grand, le libellé dessous. */
+  .figures {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.5rem;
     margin: clamp(2.5rem, 6vw, 3.5rem) 0 0;
+  }
+  .figures div {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
     border-top: 1px solid var(--color-band-line);
   }
-  .facts div {
-    padding: 1rem 1.25rem 0 0;
-  }
-  .facts dt {
+  .figures dt {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
     color: var(--color-band-muted);
   }
-  .facts dd {
-    margin: 0.2rem 0 0;
+  /* La valeur passe au-dessus du libellé, sans changer l'ordre du HTML (dt puis dd). */
+  .figures dd {
+    order: -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
     font-weight: 500;
+    line-height: 1.1;
     color: #ffffff;
   }
-  .cases {
+
+  /* Sections */
+  .block {
     padding-top: clamp(3rem, 7vw, 4.5rem);
+  }
+  .block:last-child {
     padding-bottom: 1rem;
   }
-  .cases h2 {
+  /* Étiquette façon commentaire de code, au-dessus de chaque titre. */
+  .kicker {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-accent-strong);
+  }
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: 1.6rem;
+  }
+  .split {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 0.25rem 1rem;
-    margin: 0 0 1.5rem;
-    font-size: 1.6rem;
   }
   .hint {
     font-family: var(--font-mono);
@@ -151,5 +328,122 @@ const featured = projects[0];
     border-radius: var(--radius);
     background: var(--color-subtle);
     color: var(--color-muted);
+  }
+  .more {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-weight: 600;
+  }
+
+  /* Ma façon de travailler : une carte par principe, numérotée. */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: principle;
+  }
+  .principles li {
+    counter-increment: principle;
+  }
+  .principles a {
+    display: block;
+    height: 100%;
+    padding: 1.1rem 1.25rem 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      transform 0.15s;
+  }
+  .principles a:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+  .principles a::before {
+    content: counter(principle, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-accent-strong);
+  }
+  .principle-title {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .takeaway {
+    display: block;
+    font-size: 1rem;
+    color: var(--color-muted);
+  }
+
+  /* Parcours récent */
+  .career {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+  .career li {
+    display: grid;
+    gap: 0.1rem 1.5rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  @media (min-width: 40rem) {
+    .career li {
+      grid-template-columns: 13.5rem 1fr;
+    }
+  }
+  .dates {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+  .career strong {
+    font-weight: 600;
+  }
+  .company {
+    color: var(--color-muted);
+  }
+
+  /* Contact : un rappel du bandeau, pour finir sur un appel à l'action. */
+  .contact {
+    padding: clamp(1.75rem, 5vw, 2.75rem);
+    border-radius: var(--radius);
+    background: var(--color-band);
+    color: var(--color-band-text);
+  }
+  .contact .kicker {
+    color: var(--color-highlight);
+  }
+  .contact h2 {
+    color: #ffffff;
+  }
+  .contact .button {
+    overflow-wrap: anywhere;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  .contact-links :global(a) {
+    color: var(--color-band-text);
+  }
+  .contact-links :global(a:hover) {
+    color: var(--color-highlight);
   }
 </style>

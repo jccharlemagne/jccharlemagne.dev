@@ -16,18 +16,33 @@ export const fr = {
     about: 'À propos',
   },
   home: {
-    facts: [
-      { label: 'Cible', value: 'SaaS / PaaS B2B' },
-      {
-        label: 'Stack',
-        value: 'Symfony, DDD, CQRS, architecture hexagonale',
-      },
-      { label: 'Ouvert à', value: 'Head of Engineering, CTO, Staff / Lead' },
+    available: 'Ouvert à un poste de Head of Engineering ou de CTO',
+    // Accroche : la partie `accent` est mise en couleur.
+    headline: {
+      before: "Des architectures qui permettent à une équipe d'aller ",
+      accent: 'vite, longtemps',
+      after: '.',
+    },
+    lede: 'Symfony, DDD, CQRS, architecture hexagonale. Je cherche un poste de Head of Engineering ou de CTO hands-on sur un produit SaaS ou PaaS B2B, et reste ouvert aux rôles de Staff ou de Lead.',
+    cv: 'Télécharger le CV',
+    // Chiffres clés : uniquement des faits du parcours.
+    figures: [
+      { value: '2006', label: 'Développeur depuis' },
+      { value: '7 ans ½', label: 'Lead Software Engineer' },
+      { value: '3', label: 'Plateformes SaaS dirigées comme CTO' },
     ],
+    projectsLabel: '// études de cas',
     projectsTitle: 'Études de cas',
     projectsHint: 'Format ADR : contexte, options, décision, bilan',
     projectsEmpty: 'Première étude de cas en cours de rédaction.',
     readProject: "Lire l'étude de cas",
+    howIWorkLabel: '// méthode',
+    howIWorkMore: 'Lire la page complète',
+    careerLabel: '// parcours',
+    careerTitle: 'Parcours récent',
+    careerMore: 'Tout le parcours',
+    contactLabel: '// contact',
+    contactTitle: 'Un poste à pourvoir ? Parlons-en.',
   },
   project: {
     published: 'Publié',
