@@ -4,6 +4,7 @@ import { fr } from '../i18n/fr';
 // Seules les pages qui existent déjà apparaissent ; on en ajoute une à chaque nouvelle page.
 const links = [
   { href: '/#etudes-de-cas', label: fr.nav.projects },
+  { href: '/how-i-work/', label: fr.nav.howIWork },
   { href: '/about/', label: fr.nav.about },
 ];
 const current = Astro.url.pathname;
@@ -16,7 +17,9 @@ const current = Astro.url.pathname;
     </span>
     {fr.site.brand}
   </a>
-  <nav aria-label={fr.nav.label}>
+
+  <!-- Écran large : les liens en ligne. -->
+  <nav class="nav-inline" aria-label={fr.nav.label}>
     {links.map((link) => (
       <a
         href={link.href}
@@ -26,12 +29,33 @@ const current = Astro.url.pathname;
       </a>
     ))}
   </nav>
+
+  <!-- Mobile : un menu « burger » sans JavaScript, grâce à <details>. -->
+  <details class="nav-menu">
+    <summary>
+      <span class="visually-hidden">{fr.nav.menu}</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="bars" d="M4 7h16M4 12h16M4 17h16"></path>
+        <path class="cross" d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </summary>
+    <nav aria-label={fr.nav.label}>
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.href === current ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </details>
 </header>
 
 <style>
   .site-header {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem 1.5rem;
@@ -47,12 +71,8 @@ const current = Astro.url.pathname;
   .prompt {
     color: var(--color-highlight);
   }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-  }
   nav a {
+    white-space: nowrap;
     color: var(--color-band-muted);
     text-decoration: none;
   }
@@ -65,5 +85,73 @@ const current = Astro.url.pathname;
   .brand:hover,
   nav a:hover {
     color: var(--color-highlight);
+  }
+
+  .nav-inline {
+    display: none;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .nav-menu summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.6rem;
+    border-radius: var(--radius);
+    color: var(--color-band-text);
+    cursor: pointer;
+    list-style: none;
+  }
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-menu summary:hover {
+    color: var(--color-highlight);
+  }
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .cross,
+  .nav-menu[open] .bars {
+    display: none;
+  }
+  .nav-menu[open] .cross {
+    display: inline;
+  }
+  /* Le panneau s'ouvre sous l'en-tête, par-dessus l'accroche, sur toute la largeur. */
+  .nav-menu nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: grid;
+    padding: 0.5rem var(--gutter) 1rem;
+    border-bottom: 1px solid var(--color-band-line);
+    background: var(--color-band);
+    box-shadow: 0 16px 24px -12px
+      color-mix(in srgb, var(--color-band) 70%, transparent);
+  }
+  .nav-menu nav a {
+    padding: 0.85rem 0;
+    font-size: 1rem;
+  }
+  .nav-menu nav a + a {
+    border-top: 1px solid var(--color-band-line);
+  }
+
+  @media (min-width: 40rem) {
+    .nav-inline {
+      display: flex;
+    }
+    .nav-menu {
+      display: none;
+    }
   }
 </style>

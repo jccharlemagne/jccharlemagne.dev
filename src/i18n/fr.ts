@@ -11,6 +11,8 @@ export const fr = {
     projects: 'Études de cas',
     notes: 'Notes',
     howIWork: 'Ma façon de travailler',
+    // Bouton du menu sur mobile, lu par les lecteurs d'écran.
+    menu: 'Menu',
     about: 'À propos',
   },
   home: {
@@ -39,6 +41,9 @@ export const fr = {
     earlierTitle: 'Auparavant',
     relatedProjects: 'Études de cas',
     present: "aujourd'hui",
+  },
+  howIWork: {
+    outline: 'En bref',
   },
   cv: {
     // Nom du lien vers le site, annoncé à la place de l'icône.
