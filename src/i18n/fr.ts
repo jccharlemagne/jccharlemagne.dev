@@ -53,6 +53,7 @@ export const fr = {
     backToList: 'Toutes les études de cas',
   },
   about: {
+    careerLabel: '// parcours',
     careerTitle: 'Parcours',
     earlierTitle: 'Auparavant',
     relatedProjects: 'Études de cas',
