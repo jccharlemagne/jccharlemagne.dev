@@ -156,7 +156,8 @@ Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochain
 - Sitemap via `@astrojs/sitemap`.
 - Balises Open Graph sur chaque page (dans `BaseLayout`), avec une image statique unique (`og-default.png`).
 - `og-default.png` et `apple-touch-icon.png` sont générées par `pnpm og-image` (Chrome headless, macOS)
-  depuis `scripts/og-image.html` et `public/favicon.svg` : les régénérer quand le titre ou la palette change.
+  depuis `scripts/og-image.html` (avec `src/assets/images/portrait.jpg`) et `public/favicon.svg` :
+  les régénérer quand le titre, la photo ou la palette change.
 - Flux RSS des notes : à ajouter avec la première note publiée, pas avant.
 
 ## Contact et mesure d'audience

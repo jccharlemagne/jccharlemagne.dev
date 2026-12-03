@@ -7,6 +7,8 @@ import { fr } from '../i18n/fr';
 import { formatRange } from '../utils/dates';
 import { getProjects } from '../utils/projects';
 import ContactIcon, { type IconName } from '../components/ContactIcon.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/images/portrait.jpg';
 
 const page = await getEntry('pages', 'cv');
 if (!page) throw new Error('src/content/pages/cv.md est introuvable.');
@@ -65,6 +67,13 @@ const links: { label: string; href: string; icon: IconName }[] = [
 
     <article class="sheet">
       <header class="head">
+        <Image
+          class="portrait"
+          src={portrait}
+          alt={fr.home.portraitAlt}
+          width={240}
+          height={240}
+        />
         <h1>{fr.site.name}</h1>
         <p class="tagline">{fr.site.tagline}</p>
         <ul class="links">
@@ -212,21 +221,37 @@ const links: { label: string; href: string; icon: IconName }[] = [
     font-size: 10pt;
     line-height: 1.5;
   }
-  /* Nom et titre à gauche, logos en haut à droite. */
+  /* Photo, nom et titre à gauche, logos en haut à droite. */
   .head {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
     gap: 0 8mm;
     padding: 11mm 15mm 9mm;
     background: var(--color-band);
     color: var(--color-band-text);
   }
+  .head .portrait {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 24mm;
+    height: 24mm;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1.5px var(--color-band-line);
+  }
   .head h1,
   .head .tagline {
-    grid-column: 1;
+    grid-column: 2;
+  }
+  .head h1 {
+    align-self: end;
+  }
+  .head .tagline {
+    align-self: start;
   }
   .head .links {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1 / span 2;
     align-self: start;
     margin-top: 0.35rem;
