@@ -97,7 +97,7 @@ seul type de jeton, que chaque service sait vérifier seul.**
   Chaque application cliente n'a droit qu'à certaines de ces méthodes et à certaines permissions
   (scopes).
 
-- **Des services qui vérifient seuls.** Un macro-service vérifie la signature, l'émetteur et
+- **Des services qui vérifient seuls.** Un service partagé vérifie la signature, l'émetteur et
   l'expiration du jeton avec les clés publiques de l'IdP, sans l'appeler à chaque requête. Le
   `sub` lui dit qui appelle, l'audience lui dit depuis quelle application. Un jeton de personne
   et un jeton de machine ne donnent jamais les mêmes droits.
@@ -111,10 +111,10 @@ seul type de jeton, que chaque service sait vérifier seul.**
     <li>
       L'IdP renvoie un JWT signé, dont le <code>sub</code> désigne la personne.
     </li>
-    <li>L'application appelle un macro-service avec ce jeton.</li>
+    <li>L'application appelle un service partagé avec ce jeton.</li>
     <li>
-      Le macro-service vérifie le jeton avec les clés publiques de l'IdP (JWKS),
-      qu'il garde en cache.
+      Le service partagé vérifie le jeton avec les clés publiques de l'IdP
+      (JWKS), qu'il garde en cache.
     </li>
   </ol>
 </Diagram>
@@ -140,9 +140,9 @@ seul type de jeton, que chaque service sait vérifier seul.**
 
 - **La majorité des comptes Syment actifs étaient migrés** à mon départ, et la migration de
   Door-In était engagée.
-- **Les macro-services ont pu être lancés.** C'est l'IdP qui a débloqué leur lancement : le centre
-  de notifications et le client mail s'appuyaient déjà sur lui, avec un seul type de jeton à
-  vérifier.
+- **Les services partagés ont pu être lancés.** C'est l'IdP qui a débloqué leur lancement : le
+  [centre de notifications](/projects/notifications-hub/) et le client mail s'appuyaient déjà sur
+  lui, avec un seul type de jeton à vérifier.
 - **Peu d'incidents pendant la bascule, mais une migration plus difficile à suivre.** Comme elle
   avançait au fil des connexions, il était moins simple de savoir où elle en était.
 
@@ -154,7 +154,7 @@ seul type de jeton, que chaque service sait vérifier seul.**
   l'écran de connexion n'a pas changé.
 - **La bascule progressive par drapeau.** Activer les jetons de l'IdP utilisateur par
   utilisateur, puis pour tous, a permis de basculer sans tout jouer d'un coup.
-- **Le standard OAuth2.** Les macro-services vérifient les jetons avec des outils standard, et
+- **Le standard OAuth2.** Les services partagés vérifient les jetons avec des outils standard, et
   passer plus tard à Keycloak ou à Auth0 reste possible.
 
 ### Ce que je referais différemment

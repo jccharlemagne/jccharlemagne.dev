@@ -51,6 +51,10 @@ Une décision d'architecture fait l'objet d'un ADR : le contexte, les options en
 décision et ses conséquences. L'équipe la valide ensemble. En cas de désaccord, je tranche, et
 l'ADR conserve la décision avec ses raisons.
 
+Un ADR peut aussi en remplacer un autre quand les faits changent, y compris l'un des miens : sur le
+[centre de notifications](/projects/notifications-hub/), j'ai renoncé à la file de messages que
+j'avais retenue au cadrage, après avoir constaté que personne dans le groupe ne l'exploitait.
+
 ## Livrer par itérations
 
 **Avancer par petites livraisons plutôt que viser le grand soir.**
@@ -59,7 +63,10 @@ Chaque itération livre quelque chose d'utilisable, au lieu d'accumuler le trava
 grosse mise en production. Les feature flags y aident : le code part en production avant d'être
 activé, puis s'ouvre progressivement. Sur l'Identity Provider, les comptes ont migré au fil des
 connexions et la bascule s'est faite par drapeau, utilisateur par utilisateur, pendant que
-l'équipe continuait à livrer de nouvelles fonctionnalités.
+l'équipe continuait à livrer de nouvelles fonctionnalités. Sur le
+[centre de notifications](/projects/notifications-hub/), chaque jalon durait trois semaines au plus
+et apportait quelque chose au gestionnaire ; ce qui n'apportait rien de visible devenait un
+prérequis.
 
 La dette technique se traite au fil de l'eau : quand on touche au code concerné, on le laisse plus
 propre qu'on l'a trouvé. Quand elle demande un vrai chantier, elle devient un ticket, priorisé avec

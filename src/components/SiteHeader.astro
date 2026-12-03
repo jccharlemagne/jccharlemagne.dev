@@ -18,7 +18,7 @@ const current = Astro.url.pathname;
     {fr.site.brand}
   </a>
 
-  <!-- Écran large : les liens en ligne. -->
+  {/* Écran large : les liens en ligne. */}
   <nav class="nav-inline" aria-label={fr.nav.label}>
     {links.map((link) => (
       <a
@@ -30,7 +30,7 @@ const current = Astro.url.pathname;
     ))}
   </nav>
 
-  <!-- Mobile : un menu « burger » sans JavaScript, grâce à <details>. -->
+  {/* Mobile : un menu « burger » sans JavaScript, grâce à <details>. */}
   <details class="nav-menu">
     <summary>
       <span class="visually-hidden">{fr.nav.menu}</span>
