@@ -40,6 +40,9 @@ export const fr = {
     relatedProjects: 'Études de cas',
     present: "aujourd'hui",
   },
+  howIWork: {
+    outline: 'En bref',
+  },
   cv: {
     // Nom du lien vers le site, annoncé à la place de l'icône.
     site: 'Portfolio',
