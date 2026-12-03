@@ -34,9 +34,9 @@ l'ADR garde la trace de la décision comme de ses raisons.
 
 Itérer permet d'aller au bout d'un sujet sans tout livrer d'un coup à la fin. Les feature flags
 permettent de livrer du code avant de l'activer, puis de l'ouvrir progressivement. Sur l'Identity
-Provider, les comptes ont migré au fil des connexions
-et la bascule s'est faite par drapeau, utilisateur par utilisateur, pendant que l'équipe
-continuait à livrer de nouvelles fonctionnalités.
+Provider, les comptes ont migré au fil des connexions et la bascule s'est faite par drapeau,
+utilisateur par utilisateur, pendant que l'équipe continuait à livrer de nouvelles
+fonctionnalités.
 
 L'équilibre entre dette technique, nouvelles fonctionnalités et urgences se trouve au fil de
 l'eau : on traite la dette quand on touche au code concerné, en le laissant plus propre qu'on l'a
