@@ -83,8 +83,9 @@ jeton de l'utilisateur : l'assistant hérite de ses permissions au lieu de les r
   documents, courriers : chaque outil appelle les API de Syment ou de Door-In **avec le jeton de
   l'utilisateur lui-même**. L'assistant ne voit que ce que l'utilisateur peut voir, et aucune
   règle d'accès n'est dupliquée côté IA.
-- **Une base de connaissance.** Des fiches rédigées dans Notion, mises en ligne par un simple
-  statut « Publié » et synchronisées par le service. Le modèle parcourt d'abord le catalogue
+- **Une base de connaissance.** Des fiches rédigées avec des professionnels de l'immobilier
+  (directeurs de syndic, avocats), tenues dans Notion, mises en ligne par un simple statut
+  « Publié » et synchronisées par le service. Le modèle parcourt d'abord le catalogue
   (titre, résumé, mots-clés), puis n'ouvre que les fiches utiles : pas de base vectorielle, et
   peu de jetons consommés. Une fiche peut être réservée à un logiciel, ou à un type d'immeuble
   (copropriété résidentielle ou tertiaire), dont les règles diffèrent parfois.
