@@ -30,6 +30,8 @@
   );
   --color-highlight: #5cd3ff;
   --color-highlight-hover: #8fe0ff;
+  /* Pastille « disponible » (vert = ouvert à un poste), contraste 9,7:1 sur le bandeau. */
+  --color-available: #3ddc84;
 
   /* Typographie */
   --font-body: 'IBM Plex Sans Variable', system-ui, sans-serif;
