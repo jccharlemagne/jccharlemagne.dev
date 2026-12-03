@@ -39,7 +39,8 @@ Dans beaucoup de cabinets, ce sont les assistants des gestionnaires qui font une
 travail, notamment la mise en place de l'ordre du jour d'une AG. Au moindre doute, par exemple sur
 l'article de loi qui s'applique à une résolution, ils cherchent la réponse ailleurs, souvent sur
 des sites externes comme Légifrance ou Judilibre. L'objectif : leur faciliter la vie en
-apportant la réponse là où ils travaillent.
+apportant la réponse là où ils travaillent, et mettre à leur disposition une base de
+connaissance, notamment pour les questions de jurisprudence.
 
 L'idée est venue d'un développeur de l'équipe. Nous en avons discuté ensemble, puis monté un
 premier POC : un chat capable de s'appuyer sur le reste de l'application, pour montrer à la
@@ -82,10 +83,15 @@ jeton de l'utilisateur : l'assistant hérite de ses permissions au lieu de les r
   documents, courriers : chaque outil appelle les API de Syment ou de Door-In **avec le jeton de
   l'utilisateur lui-même**. L'assistant ne voit que ce que l'utilisateur peut voir, et aucune
   règle d'accès n'est dupliquée côté IA.
-- **Des sources de référence.** La jurisprudence via l'API Judilibre, et une base de connaissance
-  rédigée dans Notion et synchronisée par le service, avec des fiches
-  propres à chaque logiciel. Seuls les sujets juridiques et métiers sont exposés : la limite est
-  posée dans le code, pas dans le prompt.
+- **Une base de connaissance.** Des fiches rédigées dans Notion, mises en ligne par un simple
+  statut « Publié » et synchronisées par le service. Le modèle parcourt d'abord le catalogue
+  (titre, résumé, mots-clés), puis n'ouvre que les fiches utiles : pas de base vectorielle, et
+  peu de jetons consommés. Une fiche peut être réservée à un logiciel, ou à un type d'immeuble
+  (copropriété résidentielle ou tertiaire), dont les règles diffèrent parfois.
+- **Des limites posées dans le code, pas dans le prompt.** Seuls les sujets juridiques et métiers
+  de la base sont exposés, et les fiches réservées à l'autre logiciel sont filtrées côté serveur :
+  elles ne parviennent jamais au modèle.
+- **La jurisprudence.** Une recherche dans les décisions de justice via l'API Judilibre.
 - **Des actions dans l'interface.** À la demande de l'utilisateur, l'assistant remplit les champs
   du formulaire ouvert ou l'emmène sur la bonne page. Il remplit, mais n'enregistre pas : la
   validation reste à l'utilisateur.
