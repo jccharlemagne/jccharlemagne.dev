@@ -11,7 +11,9 @@ permettent à une équipe d'aller vite longtemps.
 Chez SYMENT, j'ai conçu l'architecture de la plateforme Syment (Symfony, DDD, CQRS, architecture
 hexagonale) et installé une culture TDD dans l'équipe. En 2026, j'ai pris le rôle de CTO du pôle
 tech du groupe IBAIA Investissement : trois plateformes PropTech, une équipe de 4 développeurs,
-en restant hands-on.
+en restant hands-on. Avec l'équipe, j'ai donné une identité unique aux utilisateurs de nos
+logiciels, puis lancé des services partagés comme le centre de notifications, et un assistant IA
+devenu une offre commerciale.
 
 Mon terrain de jeu : l'écosystème Symfony/PHP, le Domain-Driven Design, CQRS, l'architecture
 hexagonale et le TDD. J'aime prendre des décisions techniques structurantes, les expliquer et
