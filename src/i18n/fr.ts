@@ -10,7 +10,8 @@ export const fr = {
     home: 'Accueil',
     projects: 'Études de cas',
     notes: 'Notes',
-    howIWork: 'Ma façon de travailler',
+    // Court : les trois liens doivent tenir sur une ligne sur mobile.
+    howIWork: 'Ma méthode',
     about: 'À propos',
   },
   home: {

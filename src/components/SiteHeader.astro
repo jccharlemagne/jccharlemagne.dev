@@ -37,6 +37,7 @@ const current = Astro.url.pathname;
     align-items: center;
     gap: 0.5rem 1.5rem;
     min-height: 4.5rem;
+    padding-block: 0.75rem;
     font-family: var(--font-mono);
     font-size: 0.875rem;
   }
@@ -54,6 +55,7 @@ const current = Astro.url.pathname;
     gap: 0.25rem 1.25rem;
   }
   nav a {
+    white-space: nowrap;
     color: var(--color-band-muted);
     text-decoration: none;
   }
@@ -66,5 +68,14 @@ const current = Astro.url.pathname;
   .brand:hover,
   nav a:hover {
     color: var(--color-highlight);
+  }
+  /* Très petits écrans (320 px) : la navigation tient encore sur une ligne. */
+  @media (max-width: 22.5rem) {
+    .site-header {
+      font-size: 0.8125rem;
+    }
+    nav {
+      column-gap: 0.75rem;
+    }
   }
 </style>
