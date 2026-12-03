@@ -20,7 +20,7 @@ export const fr = {
     portraitAlt: 'Portrait de Jean-Cliford CHARLEMAGNE',
     // Accroche : la partie `accent` est mise en couleur.
     headline: {
-      before: "Des architectures qui permettent à une équipe d'aller ",
+      before: 'Je construis des équipes et des architectures qui vont ',
       accent: 'vite, longtemps',
       after: '.',
     },
