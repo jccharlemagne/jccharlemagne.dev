@@ -30,6 +30,10 @@ direction ; mon rôle est de lui donner de quoi le faire. Face à une demande, j
 et je chiffre sa mise en place, en temps humain comme en outils, pour discuter d'un retour sur
 investissement réaliste.
 
+Sur la plupart des sujets, je chiffre et la direction arbitre. Sur quelques-uns, la sécurité, les
+données et la stabilité de la production, je pose une limite : ce sont des risques qu'aucun délai
+ne justifie.
+
 Quand produit et tech partagent le même langage métier, un choix technique se défend par ses
 conséquences : ce qu'il coûte, ce qu'il risque, ce qu'il débloque. Pour
 l'[Identity Provider](/projects/identity-provider/), nous avons écarté Auth0 pour son coût par
@@ -86,6 +90,10 @@ comprendre ce qui s'est passé, et une communication claire sur l'incident.
 
 En recrutement, l'entretien technique est avant tout une discussion : je m'intéresse au
 raisonnement de la personne plus qu'à sa réponse.
+
+Chaque mois, je prends un temps avec chaque personne, puis avec toute l'équipe : comment chacun se
+sent, ce qui freine au quotidien, ce que je peux faire pour lever ces freins, et les idées de
+chacun pour faire progresser l'équipe, dans le code ou ailleurs.
 
 Les revues de code me montrent où chacun peut progresser. Sur une fonctionnalité complexe, je
 préfère parfois le pair-programming à une revue sur GitHub : l'équipe voit le chemin, pas
