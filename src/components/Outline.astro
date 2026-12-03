@@ -1,0 +1,62 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { fr } from '../i18n/fr';
+import { getOutline } from '../utils/outline';
+
+// Un sommaire qui résume : on lit les phrases clés, on saute à la section qui intéresse.
+interface Props {
+  /** Markdown brut de la page, d'où sont lues les phrases clés. */
+  body: string | undefined;
+  headings: MarkdownHeading[];
+}
+
+const { body, headings } = Astro.props;
+const outline = getOutline(body, headings);
+---
+
+<nav class="outline" aria-labelledby="outline-title">
+  <h2 id="outline-title" class="label">
+    {fr.outline.title}
+  </h2>
+  <ol>
+    {outline.map(({ slug, text, takeaway }) => (
+      <li>
+        <a href={`#${slug}`}>{text}</a>
+        {takeaway && <span class="takeaway">{takeaway}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .outline {
+    max-width: var(--text-width);
+    margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+  }
+  .outline h2 {
+    margin: 0 0 0.75rem;
+    color: var(--color-accent-strong);
+  }
+  ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+  a {
+    font-weight: 600;
+  }
+  .takeaway {
+    display: block;
+    color: var(--color-muted);
+  }
+</style>

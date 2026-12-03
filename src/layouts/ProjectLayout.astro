@@ -1,6 +1,8 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import { getEntry, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
+import Outline from '../components/Outline.astro';
 import ProjectFacts from '../components/ProjectFacts.astro';
 import { fr } from '../i18n/fr';
 import { formatMonthYear } from '../utils/dates';
@@ -10,9 +12,11 @@ interface Props {
   project: CollectionEntry<'projects'>;
   /** Position dans la liste triée, pour l'identifiant ADR. */
   index: number;
+  /** Titres de l'étude de cas, pour le sommaire. */
+  headings: MarkdownHeading[];
 }
 
-const { project, index } = Astro.props;
+const { project, index, headings } = Astro.props;
 const { title, summary, draft, updated } = project.data;
 const experience = project.data.experience
   ? await getEntry(project.data.experience)
@@ -39,6 +43,7 @@ const experience = project.data.experience
         {fr.project.updated} {formatMonthYear(updated)}
       </p>
     )}
+    <Outline body={project.body} headings={headings} />
     <article class="prose">
       <slot />
     </article>
@@ -97,6 +102,9 @@ const experience = project.data.experience
   }
   .updated {
     margin: 0 0 1.5rem;
+  }
+  .prose :global(h2) {
+    scroll-margin-top: 1.5rem;
   }
   .back {
     margin: 3rem 0 0;
