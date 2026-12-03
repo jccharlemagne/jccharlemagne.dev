@@ -1,5 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import portrait from '../assets/images/portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ContactLink from '../components/ContactLink.astro';
@@ -30,10 +32,20 @@ const cv = fr.contact.find((link) => 'icon' in link && link.icon === 'cv');
 <BaseLayout description={`${fr.site.name} — ${fr.site.tagline}`}>
   <section class="hero wrap" slot="hero">
     <div class="identity">
-      <p class="who">
-        <strong>{fr.site.name}</strong>
-        <span>{fr.site.tagline}</span>
-      </p>
+      <div class="who">
+        <Image
+          class="portrait"
+          src={portrait}
+          alt={fr.home.portraitAlt}
+          width={112}
+          height={112}
+          loading="eager"
+        />
+        <p>
+          <strong>{fr.site.name}</strong>
+          <span>{fr.site.tagline}</span>
+        </p>
+      </div>
       <p class="available">
         <span class="dot" aria-hidden="true"></span>
         {fr.home.available}
@@ -165,6 +177,19 @@ const cv = fr.contact.find((link) => 'icon' in link && link.icon === 'cv');
     margin-bottom: clamp(2rem, 5vw, 3rem);
   }
   .who {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .portrait {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--color-band-line);
+  }
+  .who p {
     display: grid;
     margin: 0;
     font-size: 0.95rem;

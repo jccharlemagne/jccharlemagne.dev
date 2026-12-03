@@ -17,6 +17,7 @@ export const fr = {
   },
   home: {
     available: 'Ouvert à un poste de Head of Engineering ou de CTO',
+    portraitAlt: 'Portrait de Jean-Cliford CHARLEMAGNE',
     // Accroche : la partie `accent` est mise en couleur.
     headline: {
       before: "Des architectures qui permettent à une équipe d'aller ",
