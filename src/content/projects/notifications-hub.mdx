@@ -1,0 +1,184 @@
+---
+title: Centre de notifications
+summary: >-
+  Un service de notifications partagé par tous les produits du groupe : sans aucune logique
+  métier, appuyé sur l'Identity Provider, livré en trois jalons courts à partir d'un vrai besoin
+  de gestionnaire.
+experience: syment-cto
+role: CTO
+period: juil. → nov. 2026
+team: 1 PM, 1 développeur et moi
+stack:
+  - Symfony
+  - Mercure (SSE)
+  - MySQL
+  - OAuth2 / JWT
+  - Terraform
+  - Qovery
+order: 3
+draft: false
+---
+
+import Diagram from '../../components/Diagram.astro';
+
+Quand un gestionnaire envoie une convocation d'assemblée générale, rien ne lui confirme ensuite
+qu'elle est vraiment partie. Plutôt que d'ajouter une cloche de plus dans un seul logiciel, j'ai
+conçu un service de notifications partagé par tous les produits du groupe, sans aucune logique
+métier, qui s'appuie sur l'Identity Provider pour savoir qui notifier. Il a été livré en trois
+jalons courts, à partir de ce besoin concret.
+
+## Contexte
+
+**Chaque produit gérait ses notifications à sa façon, et le besoin le plus simple restait sans
+réponse.**
+
+Le groupe IBAIA Investissement édite plusieurs logiciels SaaS pour les professionnels de
+l'immobilier, dont Syment, pour les assemblées générales, et Door-In, pour la gestion courante des
+immeubles. Nous voulions les faire reposer sur des services partagés : l'Identity Provider en
+était la première pierre, le centre de notifications la suivante.
+
+Le point de départ n'était pas le même partout :
+
+- **Syment n'avait plus de centre de notifications.** L'ancien avait été démantelé, et le front
+  n'avait plus de cloche : tout était à reconstruire, interface comprise.
+- **Door-In avait une cloche en service, mais endettée** : 22 notifications, du code mort, une
+  logique de canaux dupliquée dans 13 classes et un fil trié à l'envers.
+
+Le besoin pilote est venu de Syment. L'envoi d'une convocation ou d'un procès-verbal engage le
+gestionnaire : la plateforme lui laisse donc une heure pour annuler avant l'envoi réel. Mais une
+fois l'heure écoulée, rien ne le prévenait que son document était parti. L'information n'existait
+que sur la page de l'assemblée, à condition d'y retourner.
+
+## Contraintes
+
+- **Un service réutilisable par tous les produits**, sans rien connaître de leur métier : ni
+  convocations, ni sinistres, ni copropriétés.
+- **Un coût maîtrisé** : une infrastructure légère, sans composant coûteux à exploiter.
+- **Une petite équipe** : un PM, un développeur et moi.
+- **Des jalons courts** : trois semaines au plus, livraison comprise, et chacun doit apporter
+  quelque chose au client. Ce qui n'en apporte pas devient un prérequis, avec un critère de sortie
+  vérifiable.
+
+## Options envisagées
+
+Deux choix ont structuré le service. Le premier : comment les produits transmettent une
+notification au service.
+
+| Option                | Pour                                                          | Contre                                                    |
+| --------------------- | ------------------------------------------------------------- | --------------------------------------------------------- |
+| File partagée (SQS)   | Tampon durable si le service est indisponible, coût quasi nul | Une technologie que personne n'opérait dans le groupe     |
+| Appel HTTP du service | Erreur renvoyée tout de suite au produit, rien de nouveau     | Chaque produit gère ses propres tentatives en cas d'échec |
+
+Mon cadrage de juillet retenait SQS. En septembre, un relevé des dépôts a montré que personne dans
+le groupe n'opérait SQS, et que l'autre service partagé, celui de l'affranchissement, était appelé
+en HTTP. J'ai renversé ma propre décision dans un ADR. Chaque produit garde sa propre file et
+appelle le service en HTTP : une erreur, comme un type de notification non déclaré, lui revient
+dans son propre code, là où il peut la corriger, au lieu de finir dans une file d'échecs que
+personne ne regarde.
+
+Le second : comment pousser une notification vers le navigateur.
+
+| Option     | Pour                                                          | Contre                                                  |
+| ---------- | ------------------------------------------------------------- | ------------------------------------------------------- |
+| Pusher     | Rien à exploiter                                              | Coût qui grimpe avec les connexions, technologie tierce |
+| SSE maison | Maîtrise totale                                               | Diffusion sur plusieurs instances complexe à construire |
+| Mercure    | Open source, intégré à Symfony, un seul conteneur à exploiter | Un composant de plus à exploiter et à sécuriser         |
+
+Mercure l'a emporté, isolé derrière une interface pour rester remplaçable sans toucher au cœur du
+service.
+
+## Décision et architecture
+
+**Un service sans logique métier, qui vérifie les jetons de l'IdP au lieu de gérer ses propres
+utilisateurs.**
+
+- **Aucune logique métier.** Le service ne manipule que des destinataires, des types de
+  notification et des messages déjà rédigés. Chaque produit déclare son catalogue de types au
+  déploiement, et le contrat d'échange vit dans un package versionné, partagé entre les produits
+  et le service.
+- **L'Identity Provider fait le travail d'identité.** Le service ne stocke aucun utilisateur et
+  n'émet aucun jeton de connexion :
+  - un produit publie avec un jeton machine de l'IdP, limité à cet usage ;
+  - le navigateur lit le fil avec le jeton de l'utilisateur : le `sub` désigne la personne,
+    l'audience le produit. Un utilisateur ne peut lire que son propre fil, par construction ;
+  - le seul jeton émis par le service est celui de l'abonnement temps réel, limité au fil de
+    l'utilisateur, parce que le navigateur ne peut pas en transmettre d'autre sur ce canal.
+- **Un temps réel isolé.** Mercure tourne dans son propre conteneur : l'API peut tourner sur
+  plusieurs instances, alors que Mercure doit rester sur une seule.
+- **Une rétention courte.** Une notification n'est qu'un signal : la donnée métier reste dans le
+  produit. Elle est purgée 7 jours après sa lecture, 30 jours si elle n'a jamais été lue, ce qui
+  limite aussi la conservation des données personnelles.
+- **Des préférences prévues dès le départ.** Le service vérifie la préférence du destinataire
+  avant d'enregistrer quoi que ce soit ; à défaut de choix, le type s'applique avec la valeur par
+  défaut que lui a donnée le produit.
+
+<Diagram name="notifications-hub">
+  <ol>
+    <li>
+      À l'envoi réel de la convocation, Syment publie la notification auprès du
+      service, avec un jeton machine de l'IdP.
+    </li>
+    <li>
+      Le service vérifie le jeton avec les clés publiques de l'IdP, contrôle le
+      type et la préférence, enregistre la notification et la publie vers
+      Mercure.
+    </li>
+    <li>Mercure la pousse vers la cloche ouverte dans le navigateur.</li>
+    <li>
+      La cloche lit le fil avec le jeton de l'utilisateur : elle ne reçoit que
+      ses propres notifications.
+    </li>
+  </ol>
+</Diagram>
+
+## Mise en œuvre
+
+**Trois jalons, chacun avec une valeur visible pour le gestionnaire, et une recette sur de vraies
+données à chaque étape.**
+
+- **Le prérequis.** Le service, son déploiement continu sur trois environnements (Terraform et
+  Qovery) et le branchement à l'IdP, sans valeur visible pour le client : ils sont sortis du
+  décompte des jalons.
+- **Jalon 1, la cloche.** Le gestionnaire voit dans sa cloche que sa convocation ou son PV est
+  réellement parti : le fil des non-lues, le compteur, le marquage comme lu et « tout marquer
+  comme lu ».
+- **Jalon 2, le temps réel.** La cloche se met à jour sans recharger la page.
+- **Jalon 3, revoir et défaire.** Le gestionnaire retrouve ce qu'il a lu, et peut remettre dans sa
+  cloche une notification ouverte trop vite.
+
+Chaque jalon a été recetté sur l'environnement de développement avec de vraies convocations et de
+vrais jetons d'utilisateur. Ces recettes ont révélé des défauts qu'aucun test n'aurait trouvés :
+un abonnement temps réel qui ne survivait pas à l'expiration de son jeton, une passerelle qui
+coupait les connexions longues. Le cadrage a été corrigé à chaque fois, avec la date de la mesure.
+
+Le branchement de Door-In est resté hors du périmètre : il fallait d'abord que ses utilisateurs
+migrent vers l'IdP.
+
+## Résultats
+
+- **Les trois jalons ont été validés côté service entre le 1ᵉʳ et le 5 octobre**, moins de
+  trois semaines après le premier commit, puis la production a été ouverte en novembre.
+- **La cloche est livrée dans Syment** : le gestionnaire sait quand sa convocation ou son PV est
+  réellement parti, sans retourner sur la page de l'assemblée.
+- **Une convocation est arrivée dans le navigateur en 8,5 secondes**, mesurées lors de la recette
+  du temps réel.
+- **Le service est prêt pour d'autres produits** : un nouveau produit déclare un client sur l'IdP
+  et son catalogue de types, sans secret partagé avec le service.
+
+## Ce que j'en retiens
+
+### Ce qui a bien marché
+
+- **Partir d'un besoin précis.** La convocation partie sans que personne ne le sache a donné au
+  service une première valeur concrète, au lieu d'une plateforme générique sans utilisateur.
+- **Des jalons courts, chacun utile au client.** Le découpage obligeait à se demander, à chaque
+  étape, ce que le gestionnaire y gagnait.
+- **Accepter de défaire sa propre décision.** Renverser SQS au profit du HTTP, dans un ADR qui
+  dit ce qu'on y perd, a simplifié le service et l'intégration des produits.
+- **L'IdP qui rapporte.** Avec une identité unique et des jetons standard, le service n'a eu ni
+  utilisateurs à gérer ni secret à partager.
+
+### Ce que je referais différemment
+
+- **Regarder ce que le groupe opère déjà avant de choisir une technologie.** Le relevé des dépôts
+  qui a fait renverser SQS aurait pu être fait dès le cadrage de juillet.

@@ -141,8 +141,9 @@ Inspiré des ADR, pas d'une étude de cas produit :
 7. Résultats
 8. Ce que j'en retiens (ce qui a bien marché / ce que je referais différemment)
 
-Études de cas publiées : **Identity Provider** (SSO Syment / Door-In) et **Assistant IA métier**
-(ne jamais citer son nom commercial). Prochaines : centre de notifications, client mail.
+Études de cas publiées : **Identity Provider** (SSO Syment / Door-In), **Assistant IA métier**
+(ne jamais citer son nom commercial) et **Centre de notifications**. Prochaine : client mail.
+Ne pas nommer les collègues (développeurs, PM) : parler de leur rôle.
 
 ## Règles de contenu
 

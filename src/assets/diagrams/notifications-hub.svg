@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="nh-title nh-desc">
+  <title id="nh-title">Architecture du centre de notifications</title>
+  <desc id="nh-desc">Syment publie une notification auprès du service avec un jeton machine de l'Identity Provider. Le service vérifie le jeton avec les clés publiques de l'Identity Provider, enregistre la notification et la publie vers Mercure, qui la pousse vers la cloche dans le navigateur. La cloche lit le fil auprès du service avec le jeton de l'utilisateur. D'autres produits, comme Door-In, pourront publier de la même façon une fois leurs utilisateurs migrés vers l'Identity Provider.</desc>
+  <defs>
+    <marker id="nh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- ① Publication -->
+  <path class="d-flow" d="M180 110 H296" marker-end="url(#nh-arrow)"/>
+  <text class="d-label" x="238" y="100" text-anchor="middle">jeton machine</text>
+  <path class="d-flow d-keys" d="M180 230 L296 190" marker-end="url(#nh-arrow)"/>
+
+  <!-- ② Publication vers Mercure -->
+  <path class="d-flow" d="M500 100 H616" marker-end="url(#nh-arrow)"/>
+
+  <!-- ③ Push vers la cloche -->
+  <path class="d-flow" d="M705 140 V296" marker-end="url(#nh-arrow)"/>
+  <text class="d-label" x="715" y="250">SSE</text>
+
+  <!-- ④ Lecture du fil -->
+  <path class="d-flow" d="M620 330 L504 230" marker-end="url(#nh-arrow)"/>
+  <text class="d-label" x="592" y="290">jeton utilisateur</text>
+
+  <!-- Clés publiques -->
+  <path class="d-flow d-keys" d="M400 340 V284" marker-end="url(#nh-arrow)"/>
+  <text class="d-label" x="410" y="318">JWKS</text>
+
+  <!-- Produits -->
+  <rect class="d-box" x="10" y="70" width="170" height="80" rx="6"/>
+  <text class="d-title" x="95" y="104" text-anchor="middle" fill="currentColor">Syment</text>
+  <text class="d-text" x="95" y="126" text-anchor="middle">envoi d'une convocation</text>
+
+  <rect class="d-box" x="10" y="190" width="170" height="80" rx="6" stroke-dasharray="5 4"/>
+  <text class="d-title" x="95" y="224" text-anchor="middle" fill="currentColor">Door-In…</text>
+  <text class="d-text" x="95" y="246" text-anchor="middle">après migration vers l'IdP</text>
+
+  <!-- Service -->
+  <rect class="d-box d-main" x="300" y="60" width="200" height="220" rx="6"/>
+  <text class="d-title" x="400" y="96" text-anchor="middle" fill="currentColor">Centre de notifications</text>
+  <text class="d-text" x="400" y="128" text-anchor="middle">aucune logique métier</text>
+  <text class="d-text" x="400" y="152" text-anchor="middle">catalogue des types</text>
+  <text class="d-text" x="400" y="176" text-anchor="middle">préférences</text>
+  <text class="d-text" x="400" y="200" text-anchor="middle">base MySQL dédiée</text>
+  <text class="d-text" x="400" y="224" text-anchor="middle">rétention 7 j / 30 j</text>
+  <text class="d-text" x="400" y="248" text-anchor="middle">aucun utilisateur stocké</text>
+
+  <!-- Mercure -->
+  <rect class="d-box" x="620" y="60" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="94" text-anchor="middle" fill="currentColor">Mercure</text>
+  <text class="d-text" x="705" y="116" text-anchor="middle">conteneur dédié</text>
+
+  <!-- Navigateur -->
+  <rect class="d-box" x="620" y="300" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="334" text-anchor="middle" fill="currentColor">Cloche</text>
+  <text class="d-text" x="705" y="356" text-anchor="middle">navigateur du gestionnaire</text>
+
+  <!-- IdP -->
+  <rect class="d-box" x="300" y="340" width="200" height="80" rx="6"/>
+  <text class="d-title" x="400" y="374" text-anchor="middle" fill="currentColor">Identity Provider</text>
+  <text class="d-text" x="400" y="396" text-anchor="middle">jetons et clés publiques</text>
+
+  <!-- Étapes -->
+  <g class="d-step"><circle cx="238" cy="124" r="11"/><text x="238" y="128" text-anchor="middle">1</text></g>
+  <g class="d-step"><circle cx="558" cy="100" r="11"/><text x="558" y="104" text-anchor="middle">2</text></g>
+  <g class="d-step"><circle cx="705" cy="210" r="11"/><text x="705" y="214" text-anchor="middle">3</text></g>
+  <g class="d-step"><circle cx="562" cy="280" r="11"/><text x="562" y="284" text-anchor="middle">4</text></g>
+</svg>
