@@ -2,19 +2,13 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fr } from '../i18n/fr';
+import { getOutline } from '../utils/outline';
 
 const page = await getEntry('pages', 'how-i-work');
 if (!page) throw new Error('src/content/pages/how-i-work.md est introuvable.');
 const { Content, headings } = await render(page);
 
-// Sommaire « En bref » : chaque section (titre de niveau 2) avec la phrase en gras qui l'ouvre.
-// Les phrases sont lues dans le Markdown, pour n'avoir qu'une seule source.
-const takeaways = [
-  ...(page.body ?? '').matchAll(/^## .+\n+\*\*(.+?)\*\*/gm),
-].map((match) => match[1]);
-const outline = headings
-  .filter((heading) => heading.depth === 2)
-  .map((heading, index) => ({ ...heading, takeaway: takeaways[index] }));
+const outline = getOutline(page.body, headings);
 ---
 
 <BaseLayout title={page.data.title} description={page.data.summary}>
