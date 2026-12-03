@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="ai-title ai-desc">
+  <title id="ai-title">Architecture de l'assistant IA</title>
+  <desc id="ai-desc">Depuis Syment ou Door-In, l'utilisateur envoie sa question, le contexte de la page et son jeton au service de l'assistant. Le service vérifie le jeton et le quota, puis interroge Claude avec la liste des outils. Les outils choisis par Claude sont exécutés par le service : sur les API de Syment et Door-In avec le jeton de l'utilisateur, sur Judilibre et sur la base de connaissance. La réponse revient en flux vers l'interface.</desc>
+  <defs>
+    <marker id="ai-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- ① Question + ④ réponse en flux -->
+  <path class="d-flow" d="M180 190 H296" marker-end="url(#ai-arrow)"/>
+  <path class="d-flow" d="M300 250 H184" marker-end="url(#ai-arrow)"/>
+  <text class="d-label" x="240" y="180" text-anchor="middle">question + jeton</text>
+  <text class="d-label" x="240" y="272" text-anchor="middle">réponse (SSE)</text>
+
+  <!-- ② Échanges avec Claude -->
+  <path class="d-flow" d="M500 135 L616 68" marker-end="url(#ai-arrow)"/>
+  <path class="d-flow" d="M620 88 L504 155" marker-end="url(#ai-arrow)"/>
+
+  <!-- ③ Exécution des outils -->
+  <path class="d-flow" d="M500 200 L616 178" marker-end="url(#ai-arrow)"/>
+  <path class="d-flow" d="M500 240 L616 278" marker-end="url(#ai-arrow)"/>
+  <path class="d-flow" d="M500 280 L616 372" marker-end="url(#ai-arrow)"/>
+  <text class="d-label" x="545" y="186" text-anchor="middle">jeton</text>
+
+  <!-- Interface -->
+  <rect class="d-box" x="10" y="150" width="170" height="140" rx="6"/>
+  <text class="d-title" x="95" y="196" text-anchor="middle" fill="currentColor">Syment · Door-In</text>
+  <text class="d-text" x="95" y="220" text-anchor="middle">interface</text>
+  <text class="d-text" x="95" y="244" text-anchor="middle">contexte de la page</text>
+  <text class="d-text" x="95" y="268" text-anchor="middle">formulaires à remplir</text>
+
+  <!-- Service de l'assistant -->
+  <rect class="d-box d-main" x="300" y="110" width="200" height="220" rx="6"/>
+  <text class="d-title" x="400" y="146" text-anchor="middle" fill="currentColor">Assistant IA</text>
+  <text class="d-text" x="400" y="178" text-anchor="middle">vérifie le jeton</text>
+  <text class="d-text" x="400" y="202" text-anchor="middle">quotas par offre</text>
+  <text class="d-text" x="400" y="226" text-anchor="middle">une trentaine d'outils</text>
+  <text class="d-text" x="400" y="250" text-anchor="middle">règles de confidentialité</text>
+  <text class="d-text" x="400" y="274" text-anchor="middle">journal de sécurité</text>
+  <text class="d-text" x="400" y="298" text-anchor="middle">réponse en flux</text>
+
+  <!-- Claude -->
+  <rect class="d-box" x="620" y="20" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="54" text-anchor="middle" fill="currentColor">Claude</text>
+  <text class="d-text" x="705" y="76" text-anchor="middle">choisit les outils</text>
+
+  <!-- Sources -->
+  <rect class="d-box" x="620" y="135" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="169" text-anchor="middle" fill="currentColor">API métier</text>
+  <text class="d-text" x="705" y="191" text-anchor="middle">Syment · Door-In</text>
+
+  <rect class="d-box" x="620" y="240" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="274" text-anchor="middle" fill="currentColor">Judilibre</text>
+  <text class="d-text" x="705" y="296" text-anchor="middle">jurisprudence</text>
+
+  <rect class="d-box" x="620" y="345" width="170" height="80" rx="6"/>
+  <text class="d-title" x="705" y="379" text-anchor="middle" fill="currentColor">Base de connaissance</text>
+  <text class="d-text" x="705" y="401" text-anchor="middle">Notion, synchronisée</text>
+
+  <!-- Étapes -->
+  <g class="d-step"><circle cx="240" cy="203" r="11"/><text x="240" y="207" text-anchor="middle">1</text></g>
+  <g class="d-step"><circle cx="558" cy="101" r="11"/><text x="558" y="105" text-anchor="middle">2</text></g>
+  <g class="d-step"><circle cx="558" cy="259" r="11"/><text x="558" y="263" text-anchor="middle">3</text></g>
+  <g class="d-step"><circle cx="240" cy="237" r="11"/><text x="240" y="241" text-anchor="middle">4</text></g>
+</svg>

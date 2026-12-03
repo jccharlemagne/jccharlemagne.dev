@@ -141,7 +141,8 @@ Inspiré des ADR, pas d'une étude de cas produit :
 7. Résultats
 8. Ce que j'en retiens (ce qui a bien marché / ce que je referais différemment)
 
-Première étude de cas : **Identity Provider** (SSO Syment / Door-In). Prochaines : centre de notifications, client mail.
+Études de cas publiées : **Identity Provider** (SSO Syment / Door-In) et **Assistant IA métier**
+(ne jamais citer son nom commercial). Prochaines : centre de notifications, client mail.
 
 ## Règles de contenu
 

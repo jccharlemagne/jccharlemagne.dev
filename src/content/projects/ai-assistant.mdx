@@ -1,0 +1,161 @@
+---
+title: Assistant IA métier
+summary: >-
+  Un assistant IA intégré à nos logiciels de copropriété : il répond avec les données de
+  l'utilisateur, la jurisprudence et notre base de connaissance, sans jamais voir plus que ce que
+  l'utilisateur a le droit de voir.
+experience: syment-cto
+role: Lead Software Engineer, puis CTO
+period: avril → oct. 2026
+team: 1 développeur et moi, puis toute l'équipe
+stack:
+  - Node.js
+  - TypeScript
+  - API Claude (tool use)
+  - Express
+  - SSE
+  - Qovery
+order: 2
+draft: false
+---
+
+import Diagram from '../../components/Diagram.astro';
+
+Dans les cabinets de syndic, ce sont souvent les assistants des gestionnaires qui préparent les
+assemblées générales. Au moindre doute juridique, ils quittent le logiciel pour chercher la
+réponse ailleurs. Nous avons construit un assistant IA intégré à Syment et Door-In, propulsé par
+Claude : il répond avec les données de l'utilisateur, la jurisprudence et notre base de
+connaissance, et peut agir dans l'interface. Il est devenu une offre commerciale à part entière.
+
+## Contexte
+
+**Les questions juridiques se réglaient hors du logiciel, et chaque doute coûtait du temps.**
+
+Le groupe IBAIA Investissement édite deux logiciels SaaS pour les professionnels de la
+copropriété : Door-In pour la gestion courante des immeubles, Syment pour les assemblées
+générales.
+
+Dans beaucoup de cabinets, ce sont les assistants des gestionnaires qui font une grande partie du
+travail, notamment la mise en place de l'ordre du jour d'une AG. Quand ils hésitent sur l'article
+de loi qui s'applique à une résolution, ils vont le chercher sur des sites externes comme
+Légifrance ou Judilibre. L'objectif : leur faciliter la vie en apportant la réponse là où ils
+travaillent.
+
+L'idée est venue d'un développeur de l'équipe. Nous en avons discuté ensemble, puis monté un
+premier POC : un chat capable de s'appuyer sur le reste de l'application, pour montrer à la
+direction ce qu'un assistant pouvait faire. Une fois le projet lancé, nous l'avons ancré sur des
+besoins métiers précis : la relecture de l'ordre du jour et le résumé du procès-verbal d'AG.
+
+## Contraintes
+
+- **Des données sensibles.** L'assistant manipule des données de copropriétaires : il ne doit
+  jamais en montrer plus que ce que l'utilisateur a le droit de voir, ni croiser ou répéter des
+  données personnelles.
+- **Un produit commercial.** L'assistant est vendu en plusieurs offres : il fallait pouvoir
+  limiter l'usage de chacune et maîtriser le coût des appels au modèle.
+- **Deux logiciels, deux bases de code.** Syment et Door-In ont chacun leurs API et leurs
+  permissions ; l'assistant devait servir les deux sans dupliquer leurs règles d'accès.
+- **Une petite équipe.** L'essentiel du code était porté par une personne, le reste de l'équipe
+  intervenant par petites itérations.
+
+## Options envisagées
+
+| Option                       | Pour                                                              | Contre                                            |
+| ---------------------------- | ----------------------------------------------------------------- | ------------------------------------------------- |
+| Modèles GPT (POC comparatif) | Moins chers                                                       | Réponses moins pertinentes dans notre comparaison |
+| Claude                       | Réponses plus pertinentes, compte entreprise Claude déjà en place | Plus cher                                         |
+
+Nous avons comparé la pertinence des réponses des deux modèles : elle penchait
+nettement en faveur de Claude, et le compte entreprise que nous avions déjà a pesé dans la
+balance. Pour maîtriser les coûts, les résumés de procès-verbaux passent par un modèle plus
+léger, réservé à cette tâche.
+
+## Décision et architecture
+
+**Un service dédié qui donne au modèle des outils, et des outils qui appellent nos API avec le
+jeton de l'utilisateur : l'assistant hérite de ses permissions au lieu de les recopier.**
+
+- **Un service à part.** Un service Node.js reçoit la question avec le contexte de la page où se
+  trouve l'utilisateur (l'écran, son contenu, les champs du formulaire), et la transmet à Claude
+  avec une trentaine d'outils.
+- **Des outils sur les données métier.** Copropriétés, AG et procès-verbaux, factures, sinistres,
+  documents, courriers : chaque outil appelle les API de Syment ou de Door-In **avec le jeton de
+  l'utilisateur lui-même**. L'assistant ne voit que ce que l'utilisateur peut voir, et aucune
+  règle d'accès n'est dupliquée côté IA.
+- **Des sources de référence.** La jurisprudence via l'API Judilibre, et une base de connaissance
+  rédigée dans Notion et synchronisée par le service, avec des fiches
+  propres à chaque logiciel. Seuls les sujets juridiques et métiers sont exposés : la limite est
+  posée dans le code, pas dans le prompt.
+- **Des actions dans l'interface.** À la demande de l'utilisateur, l'assistant remplit les champs
+  du formulaire ouvert ou l'emmène sur la bonne page. Il remplit, mais n'enregistre pas : la
+  validation reste à l'utilisateur.
+- **Des fonctions dédiées.** La relecture d'un ordre du jour (articles de loi, règles de
+  majorité) et le résumé d'une AG terminée, conservé dans Syment.
+- **Des garde-fous.** Des quotas par offre (nombre de requêtes et budget de jetons par jour),
+  des règles de confidentialité dans le prompt, des instructions personnalisables par cabinet et
+  un journal des événements de sécurité, classés par gravité.
+
+<Diagram name="ai-assistant">
+  <ol>
+    <li>
+      L'utilisateur pose sa question depuis Syment ou Door-In, avec le contexte
+      de la page et son propre jeton.
+    </li>
+    <li>
+      Le service vérifie le jeton et le quota de l'offre, puis transmet la
+      question à Claude avec la liste des outils.
+    </li>
+    <li>
+      Claude choisit les outils à appeler ; le service les exécute sur les API
+      de Syment et Door-In avec le jeton de l'utilisateur, ou sur la
+      jurisprudence et la base de connaissance.
+    </li>
+    <li>
+      La réponse revient en flux, au fil de sa rédaction, avec d'éventuelles
+      actions à proposer dans l'interface.
+    </li>
+  </ol>
+</Diagram>
+
+## Mise en œuvre
+
+**Un POC qui a convaincu, puis une mise en production industrialisée en quelques semaines.**
+
+Le développeur à l'origine de l'idée a posé l'essentiel de l'architecture et du code. J'ai porté
+l'industrialisation, dans les six semaines qui ont suivi le premier commit :
+
+- **Le déploiement.** Une image Docker multi-étapes, exécutée sans droits root, et un déploiement
+  continu sur Qovery, sur trois environnements (développement, recette, production).
+- **Les releases.** Versions et notes de version automatisées avec release-please, à partir des
+  messages de commit.
+- **La sécurité.** Correction de failles possibles (SSRF, path traversal) dans les appels aux
+  API, mise à jour des dépendances vulnérables.
+- **La fiabilité.** Les réponses arrivent en flux (SSE). Pendant les appels d'outils, rien ne
+  partait vers le navigateur et la passerelle coupait la connexion : un signal régulier la
+  maintient ouverte.
+
+Ensuite, toute l'équipe a fait évoluer l'assistant par petites itérations produit.
+
+## Résultats
+
+- **L'assistant est en production** dans Syment et Door-In, et utilisé au quotidien.
+- **Une belle adoption**, sur le chat comme sur les fonctions qui l'entourent.
+- **Un intérêt commercial immédiat.** Le produit a tout de suite intéressé les clients, et
+  certaines itérations sont venues directement de leurs demandes.
+
+## Ce que j'en retiens
+
+### Ce qui a bien marché
+
+- **Montrer plutôt qu'expliquer.** Un POC branché sur nos vraies données a convaincu la direction
+  plus vite qu'une présentation.
+- **Partir des besoins métiers.** La relecture de l'ordre du jour et le résumé de PV ont donné à
+  l'assistant des usages concrets, au-delà du chat.
+- **Hériter des permissions.** Passer par le jeton de l'utilisateur a réglé la question de
+  l'accès aux données sans rien réécrire.
+- **Écouter les clients.** Leurs retours ont nourri directement les itérations produit.
+
+### Ce que je referais différemment
+
+- **Mesurer la qualité des réponses dès le départ**, avec un jeu de questions de référence rejoué
+  à chaque changement de prompt ou de modèle.
