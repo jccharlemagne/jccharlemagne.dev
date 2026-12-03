@@ -14,6 +14,12 @@ résoudre. C'est ce qui permet de la challenger : proposer plus simple, ou déco
 besoin est ailleurs. Je travaille donc au plus près du produit. Une coordination totale entre
 produit et tech est pour moi la condition pour proposer le meilleur produit.
 
+Quand produit et tech partagent le même langage métier, un choix technique s'explique par ses
+conséquences : ce qu'il coûte, ce qu'il risque, ce qu'il débloque. Pour
+l'[Identity Provider](/projects/identity-provider/), nous avons écarté Auth0 pour son coût par
+utilisateur, et l'IdP s'est justifié par ce qu'il débloquait : les services partagés entre nos
+logiciels.
+
 ## Décider ensemble, trancher quand il le faut
 
 **Les choix structurants se prennent en équipe et laissent une trace.**
@@ -26,17 +32,26 @@ l'ADR garde la trace de la décision comme de ses raisons.
 
 **Pas de tunnel, pas de mise en production big-bang.**
 
-Itérer permet d'aller au bout d'un sujet sans tout livrer d'un coup à la fin. Sur
-l'[Identity Provider](/projects/identity-provider/), les comptes ont migré au fil des connexions
+Itérer permet d'aller au bout d'un sujet sans tout livrer d'un coup à la fin. Les feature flags
+permettent de livrer du code avant de l'activer, puis de l'ouvrir progressivement. Sur l'Identity
+Provider, les comptes ont migré au fil des connexions
 et la bascule s'est faite par drapeau, utilisateur par utilisateur, pendant que l'équipe
 continuait à livrer de nouvelles fonctionnalités.
+
+L'équilibre entre dette technique, nouvelles fonctionnalités et urgences se trouve au fil de
+l'eau : on traite la dette quand on touche au code concerné, en le laissant plus propre qu'on l'a
+trouvé. Celle qui demande un vrai chantier devient un ticket, priorisé avec le produit comme le
+reste.
 
 ## La qualité comme habitude
 
 **Une revue de code systématique, des tests là où ils comptent.**
 
 Toute modification passe par une revue de code, avec un nombre d'approbations adapté à la taille
-de l'équipe. Je reste attentif aux principes SOLID.
+de l'équipe. La CI bloque la fusion si les tests, l'analyse statique (Psalm) ou le formatage
+(PHP-CS-Fixer) échouent : la revue porte alors sur la conception, pas sur le style. Je reste
+attentif aux principes SOLID, et les messages de commit suivent Conventional Commits, pour un
+historique lisible.
 
 J'ai amené le TDD par l'exemple : des scénarios Behat sur le code métier, couche par couche
 (domaine, application, infrastructure, puis bout en bout), et des tests unitaires sur les
